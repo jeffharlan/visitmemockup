@@ -1,0 +1,2580 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VisitMe — Kiosk Mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Urbanist:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ========================================================================
+   CSS CUSTOM PROPERTIES
+   ======================================================================== */
+:root {
+  /* Typography */
+  --font-heading: 'Urbanist', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --body-size: 18px;
+  --heading-size: 28px;
+  --display-size: 40px;
+  --caption-size: 13px;
+  --small-size: 14px;
+
+  /* Spacing */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-pill: 100px;
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-base: 200ms ease;
+  --transition-slow: 300ms ease;
+}
+
+/* ========================================================================
+   DARK MODE (DEFAULT)
+   ======================================================================== */
+html.dark {
+  --bg: #000B27;
+  --surface: #0A1A3A;
+  --surface-raised: #122448;
+  --border: #1E3A5F;
+  --text-primary: #F6F7F9;
+  --text-secondary: #AFC2E7;
+  --text-tertiary: #6B82A8;
+  --brand: #AFC2E7;
+  --brand-hover: #C5D8F0;
+  --accent: #0865C7;
+  --success: #10B981;
+  --warning: #F59E0B;
+  --danger: #EF4444;
+  --input-bg: #0A1A3A;
+  --card-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+  --glow-brand: 0 0 20px rgba(175, 194, 231, 0.15);
+  --glow-brand-strong: 0 0 30px rgba(175, 194, 231, 0.25);
+  --glow-brand-btn: 0 0 24px rgba(175, 194, 231, 0.2);
+  --badge-bg: rgba(175, 194, 231, 0.1);
+  --focus-ring: 0 0 0 3px rgba(175, 194, 231, 0.2);
+}
+
+/* ========================================================================
+   LIGHT MODE
+   ======================================================================== */
+html:not(.dark) {
+  --bg: #F6F7F9;
+  --surface: #FFFFFF;
+  --surface-raised: #F0F2F5;
+  --border: #E8ECF0;
+  --text-primary: #000B27;
+  --text-secondary: #333A4A;
+  --text-tertiary: #6B7B94;
+  --brand: #0865C7;
+  --brand-hover: #0A78E0;
+  --accent: #AFC2E7;
+  --success: #10B981;
+  --warning: #F59E0B;
+  --danger: #EF4444;
+  --input-bg: #FFFFFF;
+  --card-shadow: 0 4px 24px rgba(0, 11, 39, 0.08);
+  --glow-brand: 0 0 20px rgba(8, 101, 199, 0.1);
+  --glow-brand-strong: 0 0 30px rgba(8, 101, 199, 0.18);
+  --glow-brand-btn: 0 0 24px rgba(8, 101, 199, 0.14);
+  --badge-bg: rgba(8, 101, 199, 0.08);
+  --focus-ring: 0 0 0 3px rgba(8, 101, 199, 0.15);
+}
+
+/* ========================================================================
+   RESET & BASE
+   ======================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: var(--body-size);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  font-weight: 400;
+  color: var(--text-primary);
+  background: var(--bg);
+  min-height: 100vh;
+  line-height: 1.5;
+  overflow-x: hidden;
+  transition: background var(--transition-slow), color var(--transition-slow);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  line-height: 1.2;
+}
+
+input, button, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  border: none;
+  outline: none;
+  background: none;
+}
+
+button {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ========================================================================
+   SCROLLBAR
+   ======================================================================== */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-tertiary);
+}
+
+/* ========================================================================
+   TOOLBAR — SCREEN TABS + THEME TOGGLE
+   ======================================================================== */
+.kiosk-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.kiosk-toolbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  padding: var(--space-sm) 60px var(--space-sm) var(--space-md);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: background var(--transition-base), border-color var(--transition-base);
+}
+
+.screen-tab {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-tertiary);
+  border: 1px solid transparent;
+  transition: all var(--transition-base);
+  white-space: nowrap;
+  user-select: none;
+}
+
+.screen-tab:hover {
+  color: var(--text-secondary);
+  background: var(--surface-raised);
+}
+
+.screen-tab.active {
+  color: var(--text-primary);
+  background: var(--surface-raised);
+  border-color: var(--border);
+}
+
+/* Theme toggle button */
+.theme-toggle {
+  position: fixed;
+  top: 8px;
+  right: var(--space-md);
+  z-index: 1001;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  color: var(--text-secondary);
+}
+
+.theme-toggle:hover {
+  background: var(--brand);
+  color: var(--bg);
+  border-color: var(--brand);
+}
+
+.theme-toggle svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ========================================================================
+   KIOSK SCREEN CONTAINER
+   ======================================================================== */
+.kiosk-screen {
+  display: none;
+  flex: 1;
+  margin-top: 52px;
+  min-height: calc(100vh - 52px);
+}
+
+.kiosk-screen.active {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ========================================================================
+   SHARED COMPONENTS
+   ======================================================================== */
+
+/* === Pill Buttons === */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: var(--body-size);
+  border-radius: var(--radius-pill);
+  padding: 0 var(--space-xl);
+  min-height: 48px;
+  transition: all var(--transition-base);
+  position: relative;
+  overflow: hidden;
+  border: 2px solid transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.btn-primary {
+  background: var(--brand);
+  color: #000B27;
+  min-height: 64px;
+  font-size: 20px;
+}
+
+html:not(.dark) .btn-primary {
+  color: #FFFFFF;
+}
+
+.btn-primary:hover {
+  background: var(--brand-hover);
+  box-shadow: var(--glow-brand-strong);
+  transform: translateY(-1px);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.btn-secondary {
+  background: var(--surface-raised);
+  color: var(--text-primary);
+  border-color: var(--border);
+}
+
+.btn-secondary:hover {
+  background: var(--border);
+  box-shadow: var(--glow-brand);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+  border-color: var(--border);
+  min-height: 48px;
+}
+
+.btn-ghost:hover {
+  background: var(--surface-raised);
+  color: var(--text-primary);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--brand);
+  border-color: var(--brand);
+  min-height: 56px;
+  font-size: 20px;
+}
+
+.btn-outline:hover {
+  background: var(--badge-bg);
+}
+
+.btn-full { width: 100%; }
+
+.btn-lg {
+  min-height: 80px;
+  font-size: 20px;
+  padding: 0 var(--space-xl);
+}
+
+.btn-sm {
+  min-height: 44px;
+  font-size: 14px;
+  padding: 0 20px;
+}
+
+.btn[disabled] {
+  opacity: 0.35;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.btn svg {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.btn-lg svg {
+  width: 28px;
+  height: 28px;
+}
+
+/* === Input Field === */
+.input-field {
+  width: 100%;
+  height: 56px;
+  padding: 0 var(--space-lg);
+  font-size: var(--body-size);
+  font-family: var(--font-body);
+  font-weight: 500;
+  color: var(--text-primary);
+  background: var(--input-bg);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-md);
+  transition: all var(--transition-base);
+}
+
+.input-field::placeholder {
+  color: var(--text-tertiary);
+  font-weight: 400;
+}
+
+.input-field:focus {
+  border-color: var(--brand);
+  box-shadow: var(--focus-ring);
+}
+
+.input-label {
+  display: block;
+  font-family: var(--font-body);
+  font-size: var(--small-size);
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+.input-group {
+  margin-bottom: var(--space-md);
+}
+
+/* === Search Input === */
+.search-input-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.search-input-wrap > svg {
+  position: absolute;
+  left: var(--space-lg);
+  top: 50%;
+  transform: translateY(-50%);
+  width: 22px;
+  height: 22px;
+  color: var(--text-tertiary);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.search-input-wrap .input-field {
+  padding-left: 56px;
+  border-radius: var(--radius-pill);
+}
+
+/* === Pill Badge === */
+.pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.pill-badge-warning {
+  background: rgba(245, 158, 11, 0.15);
+  color: var(--warning);
+}
+
+.pill-badge-success {
+  background: rgba(16, 185, 129, 0.15);
+  color: var(--success);
+}
+
+.pill-badge-gray {
+  background: rgba(107, 130, 168, 0.15);
+  color: var(--text-tertiary);
+}
+
+.pill-badge-brand {
+  background: var(--badge-bg);
+  color: var(--brand);
+}
+
+/* === Card === */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  box-shadow: var(--card-shadow);
+  transition: all var(--transition-base);
+}
+
+/* === Avatar === */
+.avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--brand);
+  background: var(--badge-bg);
+  flex-shrink: 0;
+  transition: all var(--transition-base);
+}
+
+/* === Text Link === */
+.text-link {
+  font-family: var(--font-body);
+  font-size: var(--small-size);
+  color: var(--text-tertiary);
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: var(--space-sm) var(--space-md);
+  transition: color var(--transition-base);
+}
+
+.text-link:hover {
+  color: var(--text-secondary);
+}
+
+/* === Layout Helpers === */
+.screen-center {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-xl) var(--space-lg);
+}
+
+.screen-scroll {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-xl) var(--space-lg);
+  padding-bottom: var(--space-3xl);
+  overflow-y: auto;
+}
+
+.content-narrow {
+  width: 100%;
+  max-width: 520px;
+}
+
+.content-wide {
+  width: 100%;
+  max-width: 600px;
+}
+
+/* ========================================================================
+   PROGRESS BAR
+   ======================================================================== */
+.progress-bar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  margin-bottom: var(--space-2xl);
+  width: 100%;
+  max-width: 540px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.progress-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  flex: 1;
+}
+
+.progress-dot-row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  justify-content: center;
+  height: 28px;
+}
+
+.progress-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 700;
+  z-index: 2;
+  transition: all var(--transition-base);
+  flex-shrink: 0;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  color: var(--text-tertiary);
+}
+
+.progress-step.active .progress-dot {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #000B27;
+  box-shadow: 0 0 14px rgba(175, 194, 231, 0.35);
+}
+
+html:not(.dark) .progress-step.active .progress-dot {
+  color: #FFFFFF;
+  box-shadow: 0 0 14px rgba(8, 101, 199, 0.3);
+}
+
+.progress-step.complete .progress-dot {
+  background: var(--success);
+  border-color: var(--success);
+  color: #FFFFFF;
+}
+
+.progress-line-left,
+.progress-line-right {
+  flex: 1;
+  height: 3px;
+  background: var(--border);
+  transition: background var(--transition-base);
+}
+
+.progress-step:first-child .progress-line-left,
+.progress-step:last-child .progress-line-right {
+  visibility: hidden;
+}
+
+.progress-step.active .progress-line-left {
+  background: var(--brand);
+}
+
+.progress-step.complete .progress-line-left,
+.progress-step.complete .progress-line-right {
+  background: var(--success);
+}
+
+/* When the step AFTER a complete step is active, the complete step's right line should be brand */
+.progress-step.complete + .progress-step.active .progress-line-left {
+  background: var(--success);
+}
+
+.progress-label {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-tertiary);
+  margin-top: 6px;
+  text-align: center;
+  transition: color var(--transition-base);
+  white-space: nowrap;
+}
+
+.progress-step.active .progress-label {
+  color: var(--brand);
+  font-weight: 600;
+}
+
+.progress-step.complete .progress-label {
+  color: var(--success);
+}
+
+.progress-dot .check-icon {
+  display: none;
+  width: 14px;
+  height: 14px;
+}
+
+.progress-step.complete .progress-dot .step-num {
+  display: none;
+}
+
+.progress-step.complete .progress-dot .check-icon {
+  display: block;
+}
+
+/* ========================================================================
+   SCREEN 1 — KIOSK ACTIVATION
+   ======================================================================== */
+.screen-activation {
+  position: relative;
+  overflow: hidden;
+}
+
+.activation-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 700px;
+  height: 700px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(8, 101, 199, 0.15) 0%, rgba(0, 11, 39, 0) 65%);
+  pointer-events: none;
+  animation: glowPulse 6s ease-in-out infinite;
+}
+
+html:not(.dark) .activation-glow {
+  background: radial-gradient(circle, rgba(8, 101, 199, 0.06) 0%, transparent 65%);
+}
+
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.7; transform: translate(-50%, -50%) scale(1); }
+  50% { opacity: 1; transform: translate(-50%, -50%) scale(1.05); }
+}
+
+.activation-card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 440px;
+  padding: var(--space-2xl) var(--space-xl);
+  text-align: center;
+}
+
+.activation-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-2xl);
+}
+
+.activation-logo svg {
+  width: 44px;
+  height: 44px;
+  color: var(--brand);
+}
+
+.activation-logo span {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 32px;
+  color: var(--text-primary);
+}
+
+.activation-heading {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: var(--heading-size);
+  color: var(--text-primary);
+  margin-bottom: var(--space-sm);
+}
+
+.activation-subtext {
+  font-size: var(--small-size);
+  color: var(--text-secondary);
+  margin-bottom: var(--space-xl);
+  line-height: 1.6;
+}
+
+.activation-input {
+  width: 100%;
+  height: 64px;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  text-align: center;
+  color: var(--text-primary);
+  background: var(--input-bg);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-lg);
+  transition: all var(--transition-base);
+}
+
+.activation-input::placeholder {
+  color: var(--text-tertiary);
+  font-weight: 500;
+  letter-spacing: 6px;
+}
+
+.activation-input:focus {
+  border-color: var(--brand);
+  box-shadow: var(--focus-ring);
+}
+
+.activation-help {
+  font-size: var(--caption-size);
+  color: var(--text-tertiary);
+  margin-top: var(--space-xl);
+}
+
+/* ========================================================================
+   SCREEN 2 — KIOSK LANDING / HOME
+   ======================================================================== */
+.screen-landing {
+  position: relative;
+  overflow: hidden;
+}
+
+.landing-gradient-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(135deg, #000B27 0%, #05143F 25%, #0A1D55 45%, #071440 65%, #030E30 85%, #000B27 100%);
+  background-size: 400% 400%;
+  animation: gradientShift 25s ease infinite;
+}
+
+html:not(.dark) .landing-gradient-bg {
+  background: linear-gradient(135deg, #F6F7F9 0%, #EDF0F7 25%, #E4EAF5 45%, #EDF2FA 65%, #F0F3F9 85%, #F6F7F9 100%);
+  background-size: 400% 400%;
+  animation: gradientShift 25s ease infinite;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  25% { background-position: 100% 0%; }
+  50% { background-position: 100% 100%; }
+  75% { background-position: 0% 100%; }
+  100% { background-position: 0% 50%; }
+}
+
+.landing-content {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-xl) var(--space-lg);
+}
+
+.landing-header {
+  width: 100%;
+  max-width: 660px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-3xl);
+}
+
+.landing-company {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 22px;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.landing-company-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background: var(--badge-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--brand);
+}
+
+.landing-company-logo svg {
+  width: 20px;
+  height: 20px;
+}
+
+.landing-clock-wrap {
+  text-align: right;
+}
+
+.landing-time {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: var(--display-size);
+  color: var(--text-primary);
+  line-height: 1;
+  letter-spacing: -0.5px;
+}
+
+.landing-date {
+  font-family: var(--font-body);
+  font-size: var(--small-size);
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+.landing-center {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  max-width: 660px;
+  width: 100%;
+}
+
+.landing-welcome {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: var(--display-size);
+  color: var(--text-primary);
+  margin-bottom: var(--space-sm);
+  line-height: 1.15;
+}
+
+.landing-subtitle {
+  font-size: var(--body-size);
+  color: var(--text-secondary);
+  margin-bottom: var(--space-2xl);
+}
+
+.landing-actions {
+  width: 100%;
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.landing-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  width: 100%;
+  min-height: 80px;
+  padding: 0 var(--space-xl);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 20px;
+  transition: all var(--transition-base);
+  border: 2px solid transparent;
+  cursor: pointer;
+  text-align: left;
+  user-select: none;
+}
+
+.landing-btn svg {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+}
+
+.landing-btn-primary {
+  background: var(--brand);
+  color: #000B27;
+}
+
+html:not(.dark) .landing-btn-primary {
+  color: #FFFFFF;
+}
+
+.landing-btn-primary:hover {
+  background: var(--brand-hover);
+  box-shadow: var(--glow-brand-strong);
+  transform: translateY(-2px);
+}
+
+.landing-btn-primary:active {
+  transform: translateY(0);
+}
+
+.landing-btn-secondary {
+  background: var(--surface-raised);
+  color: var(--text-primary);
+  border-color: var(--border);
+}
+
+.landing-btn-secondary:hover {
+  border-color: var(--text-tertiary);
+  box-shadow: var(--glow-brand);
+  transform: translateY(-2px);
+}
+
+.landing-btn-secondary:active {
+  transform: translateY(0);
+}
+
+.landing-watermark {
+  margin-top: var(--space-2xl);
+  font-size: var(--caption-size);
+  color: var(--text-tertiary);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  opacity: 0.7;
+}
+
+/* ========================================================================
+   STEP SCREEN SHARED
+   ======================================================================== */
+.step-heading {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: var(--heading-size);
+  color: var(--text-primary);
+  margin-bottom: var(--space-xs);
+  text-align: center;
+}
+
+.step-subtext {
+  font-size: var(--small-size);
+  color: var(--text-secondary);
+  margin-bottom: var(--space-xl);
+  text-align: center;
+}
+
+.step-footer-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
+  width: 100%;
+}
+
+.step-footer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
+  width: 100%;
+}
+
+/* ========================================================================
+   SCREEN 3 — STEP 1: IDENTITY FORM
+   ======================================================================== */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.form-grid .input-group {
+  margin-bottom: 0;
+}
+
+.form-grid .input-group.full-width {
+  grid-column: 1 / -1;
+}
+
+/* ========================================================================
+   SCREEN 4 — STEP 2: HOST SELECTION
+   ======================================================================== */
+.host-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin: var(--space-lg) 0;
+  width: 100%;
+}
+
+.host-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  width: 100%;
+  min-height: 76px;
+  padding: var(--space-md) var(--space-lg);
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  position: relative;
+  user-select: none;
+}
+
+.host-card:hover {
+  border-color: var(--text-tertiary);
+  background: var(--surface-raised);
+}
+
+.host-card.selected {
+  border-color: var(--brand);
+  background: var(--badge-bg);
+}
+
+.host-card.selected:hover {
+  border-color: var(--brand-hover);
+}
+
+.host-card-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.host-card-name {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 17px;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.host-card-detail {
+  font-size: var(--small-size);
+  color: var(--text-secondary);
+  line-height: 1.3;
+}
+
+.host-card-check {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--brand);
+  color: #000B27;
+  opacity: 0;
+  transform: scale(0.5);
+  transition: all var(--transition-base);
+  flex-shrink: 0;
+}
+
+html:not(.dark) .host-card-check {
+  color: #FFFFFF;
+}
+
+.host-card.selected .host-card-check {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.host-card-check svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ========================================================================
+   SCREEN 5 — STEP 3: PREREQUISITES
+   ======================================================================== */
+.prereq-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+  width: 100%;
+}
+
+.prereq-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+  padding: var(--space-lg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  min-height: 110px;
+  transition: all var(--transition-base);
+}
+
+.prereq-card.dimmed {
+  opacity: 0.5;
+}
+
+.prereq-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--badge-bg);
+  color: var(--brand);
+  flex-shrink: 0;
+}
+
+.prereq-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.prereq-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.prereq-title {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 17px;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}
+
+.prereq-desc {
+  font-size: var(--small-size);
+  color: var(--text-secondary);
+  margin-bottom: var(--space-sm);
+}
+
+.prereq-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.prereq-btn-wrap {
+  flex-shrink: 0;
+}
+
+/* ========================================================================
+   SCREEN 6 — STEP 4: PHOTO CAPTURE
+   ======================================================================== */
+.photo-viewport {
+  width: 100%;
+  max-width: 500px;
+  aspect-ratio: 16 / 9;
+  background: var(--surface-raised);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  margin: 0 auto var(--space-md);
+}
+
+.photo-viewport-icon {
+  color: var(--text-tertiary);
+  opacity: 0.35;
+}
+
+.photo-viewport-icon svg {
+  width: 72px;
+  height: 72px;
+}
+
+.photo-guide-circle {
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  border: 3px dashed var(--brand);
+  opacity: 0.45;
+  pointer-events: none;
+  animation: guideBreath 3s ease-in-out infinite;
+}
+
+@keyframes guideBreath {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.6; }
+}
+
+.photo-instruction {
+  font-size: var(--small-size);
+  color: var(--text-secondary);
+  text-align: center;
+  margin-bottom: var(--space-xl);
+}
+
+.photo-privacy {
+  font-size: var(--caption-size);
+  color: var(--text-tertiary);
+  text-align: center;
+  margin-top: var(--space-lg);
+  max-width: 440px;
+  line-height: 1.6;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ========================================================================
+   SCREEN 7 — STEP 5: CONFIRMATION
+   ======================================================================== */
+.success-icon-wrap {
+  margin-bottom: var(--space-lg);
+  display: flex;
+  justify-content: center;
+}
+
+.success-icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: var(--success);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: successPulse 2s ease-in-out infinite;
+}
+
+@keyframes successPulse {
+  0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.45); }
+  50% { box-shadow: 0 0 0 18px rgba(16, 185, 129, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+.success-icon svg {
+  width: 40px;
+  height: 40px;
+  color: #FFFFFF;
+}
+
+.confirm-heading {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 36px;
+  color: var(--text-primary);
+  margin-bottom: var(--space-xs);
+}
+
+.confirm-subtext {
+  font-size: var(--body-size);
+  color: var(--text-secondary);
+  margin-bottom: var(--space-xl);
+}
+
+.confirm-summary {
+  width: 100%;
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  margin-bottom: var(--space-xl);
+  text-align: left;
+}
+
+.confirm-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  gap: var(--space-md);
+}
+
+.confirm-row:last-child {
+  border-bottom: none;
+}
+
+.confirm-row-label {
+  font-size: var(--small-size);
+  color: var(--text-tertiary);
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.confirm-row-value {
+  font-size: var(--small-size);
+  color: var(--text-primary);
+  font-weight: 600;
+  text-align: right;
+}
+
+/* Visitor Badge Preview */
+.badge-preview {
+  width: 100%;
+  max-width: 320px;
+  padding: var(--space-xl) var(--space-lg);
+  border-radius: var(--radius-pill);
+  background: var(--brand);
+  text-align: center;
+  margin: 0 auto var(--space-xl);
+  position: relative;
+}
+
+html.dark .badge-preview {
+  box-shadow: 0 8px 40px rgba(175, 194, 231, 0.25), 0 0 60px rgba(175, 194, 231, 0.1);
+}
+
+html:not(.dark) .badge-preview {
+  box-shadow: 0 8px 40px rgba(8, 101, 199, 0.25), 0 0 60px rgba(8, 101, 199, 0.08);
+}
+
+.badge-type {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 36px;
+  color: #000B27;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+html:not(.dark) .badge-type {
+  color: #FFFFFF;
+}
+
+.badge-name {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 20px;
+  color: #000B27;
+  opacity: 0.75;
+  margin-top: 4px;
+}
+
+html:not(.dark) .badge-name {
+  color: #FFFFFF;
+}
+
+/* ========================================================================
+   SCREEN 8 — RETURNING VISITOR
+   ======================================================================== */
+.result-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-top: var(--space-lg);
+  width: 100%;
+}
+
+.result-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  width: 100%;
+  min-height: 80px;
+  padding: var(--space-md) var(--space-lg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  user-select: none;
+}
+
+.result-card:hover {
+  border-color: var(--brand);
+  background: var(--badge-bg);
+  transform: translateY(-1px);
+  box-shadow: var(--glow-brand);
+}
+
+.result-card-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.result-card-name {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 17px;
+  color: var(--text-primary);
+}
+
+.result-card-email {
+  font-size: var(--small-size);
+  color: var(--text-secondary);
+}
+
+.result-card-date {
+  font-size: var(--caption-size);
+  color: var(--text-tertiary);
+  margin-top: 2px;
+}
+
+.result-card-chevron {
+  color: var(--text-tertiary);
+  flex-shrink: 0;
+  transition: color var(--transition-base);
+}
+
+.result-card:hover .result-card-chevron {
+  color: var(--brand);
+}
+
+.result-card-chevron svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* ========================================================================
+   SCREEN 9 — PRE-REGISTRATION
+   ======================================================================== */
+.qr-viewport {
+  width: 280px;
+  height: 280px;
+  background: var(--surface-raised);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-lg);
+  position: relative;
+  overflow: hidden;
+  margin: 0 auto var(--space-md);
+}
+
+.qr-corner {
+  position: absolute;
+  width: 36px;
+  height: 36px;
+  border-color: var(--brand);
+  border-style: solid;
+  border-width: 0;
+}
+
+.qr-corner.tl { top: 14px; left: 14px; border-top-width: 3px; border-left-width: 3px; border-top-left-radius: 6px; }
+.qr-corner.tr { top: 14px; right: 14px; border-top-width: 3px; border-right-width: 3px; border-top-right-radius: 6px; }
+.qr-corner.bl { bottom: 14px; left: 14px; border-bottom-width: 3px; border-left-width: 3px; border-bottom-left-radius: 6px; }
+.qr-corner.br { bottom: 14px; right: 14px; border-bottom-width: 3px; border-right-width: 3px; border-bottom-right-radius: 6px; }
+
+.qr-scan-line {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  height: 3px;
+  background: linear-gradient(90deg, transparent 0%, var(--brand) 20%, var(--brand) 80%, transparent 100%);
+  border-radius: 2px;
+  opacity: 0.75;
+  animation: scanLine 2.5s ease-in-out infinite;
+  box-shadow: 0 0 12px var(--brand);
+}
+
+@keyframes scanLine {
+  0% { top: 24px; opacity: 0; }
+  8% { opacity: 0.75; }
+  92% { opacity: 0.75; }
+  100% { top: calc(100% - 24px); opacity: 0; }
+}
+
+.qr-scanning-text {
+  font-size: var(--small-size);
+  color: var(--text-secondary);
+  text-align: center;
+  margin-bottom: var(--space-xl);
+  font-weight: 500;
+}
+
+.divider-or {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin: var(--space-lg) 0;
+  width: 100%;
+}
+
+.divider-or-line {
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.divider-or-text {
+  font-family: var(--font-body);
+  font-size: var(--caption-size);
+  font-weight: 600;
+  color: var(--text-tertiary);
+  letter-spacing: 0.1em;
+}
+
+.code-input {
+  width: 100%;
+  height: 56px;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-align: center;
+  color: var(--text-primary);
+  background: var(--input-bg);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-pill);
+  margin-bottom: var(--space-lg);
+  transition: all var(--transition-base);
+}
+
+.code-input::placeholder {
+  color: var(--text-tertiary);
+  font-weight: 500;
+  letter-spacing: 1px;
+  font-size: 18px;
+}
+
+.code-input:focus {
+  border-color: var(--brand);
+  box-shadow: var(--focus-ring);
+}
+
+/* ========================================================================
+   RESPONSIVE
+   ======================================================================== */
+@media (max-width: 640px) {
+  :root {
+    --display-size: 30px;
+    --heading-size: 24px;
+    --body-size: 16px;
+  }
+
+  .landing-btn {
+    min-height: 68px;
+    font-size: 17px;
+    padding: 0 var(--space-lg);
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .kiosk-toolbar {
+    padding: var(--space-xs) 48px var(--space-xs) var(--space-sm);
+  }
+
+  .screen-tab {
+    font-size: 10px;
+    padding: 5px 8px;
+  }
+
+  .landing-header {
+    flex-direction: column;
+    gap: var(--space-md);
+    align-items: center;
+    text-align: center;
+  }
+
+  .landing-clock-wrap {
+    text-align: center;
+  }
+
+  .prereq-card {
+    flex-direction: column;
+    text-align: center;
+    gap: var(--space-md);
+    padding: var(--space-lg) var(--space-md);
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- =====================================================================
+     KIOSK SHELL
+     ====================================================================== -->
+<div class="kiosk-shell">
+
+  <!-- Toolbar -->
+  <nav class="kiosk-toolbar" role="tablist" aria-label="Kiosk screens">
+    <button class="screen-tab active" data-screen="activation" role="tab">Activation</button>
+    <button class="screen-tab" data-screen="landing" role="tab">Home</button>
+    <button class="screen-tab" data-screen="step1" role="tab">Identity</button>
+    <button class="screen-tab" data-screen="step2" role="tab">Host</button>
+    <button class="screen-tab" data-screen="step3" role="tab">Prerequisites</button>
+    <button class="screen-tab" data-screen="step4" role="tab">Photo</button>
+    <button class="screen-tab" data-screen="step5" role="tab">Confirm</button>
+    <button class="screen-tab" data-screen="returning" role="tab">Returning</button>
+    <button class="screen-tab" data-screen="prereg" role="tab">Pre-Reg</button>
+  </nav>
+
+  <!-- Theme Toggle -->
+  <button class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark theme">
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="5"/>
+      <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+      <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+    </svg>
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+    </svg>
+  </button>
+
+
+  <!-- ==================================================================
+       SCREEN 1: KIOSK ACTIVATION
+       ================================================================== -->
+  <section class="kiosk-screen active screen-activation" data-screen="activation" role="tabpanel">
+    <div class="activation-glow"></div>
+    <div class="screen-center">
+      <div class="activation-card">
+        <!-- VisitMe Shield Logo -->
+        <div class="activation-logo">
+          <svg viewBox="0 0 48 48" fill="none">
+            <path d="M24 4L6 14v16c0 8.837 8.059 17.073 18 20 9.941-2.927 18-11.163 18-20V14L24 4z" fill="currentColor" opacity="0.15" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M17 24l4 4 10-10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          </svg>
+          <span>VisitMe</span>
+        </div>
+
+        <h1 class="activation-heading">Activate This Kiosk</h1>
+        <p class="activation-subtext">Enter the 8-character activation code from your dashboard</p>
+
+        <input type="text" class="activation-input" id="activationInput" placeholder="XXXX-XXXX" maxlength="9" autocomplete="off" spellcheck="false">
+
+        <button class="btn btn-primary btn-full">Activate</button>
+
+        <p class="activation-help">Need help? Contact your administrator</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================================================================
+       SCREEN 2: KIOSK LANDING / HOME
+       ================================================================== -->
+  <section class="kiosk-screen screen-landing" data-screen="landing" role="tabpanel">
+    <div class="landing-gradient-bg"></div>
+    <div class="landing-content">
+
+      <header class="landing-header">
+        <div class="landing-company">
+          <div class="landing-company-logo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+            </svg>
+          </div>
+          Inspired Technologies
+        </div>
+        <div class="landing-clock-wrap">
+          <div class="landing-time" id="liveClock">2:37 PM</div>
+          <div class="landing-date" id="liveDate">Wednesday, March 26, 2026</div>
+        </div>
+      </header>
+
+      <div class="landing-center">
+        <h1 class="landing-welcome">Welcome to Inspired Technologies</h1>
+        <p class="landing-subtitle">Louisville Headquarters &mdash; Please select an option</p>
+
+        <div class="landing-actions">
+          <!-- New Visitor -->
+          <button class="landing-btn landing-btn-primary" data-navigate="step1">
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="13" cy="10" r="5"/>
+              <path d="M3 28c0-5.523 4.477-10 10-10s10 4.477 10 10"/>
+              <line x1="26" y1="10" x2="26" y2="18"/>
+              <line x1="22" y1="14" x2="30" y2="14"/>
+            </svg>
+            I'm a New Visitor
+          </button>
+
+          <!-- Returning Visitor -->
+          <button class="landing-btn landing-btn-secondary" data-navigate="returning">
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="14" cy="10" r="5"/>
+              <path d="M4 28c0-5.523 4.477-10 10-10s10 4.477 10 10"/>
+              <path d="M26 4l-2 6h6"/>
+              <path d="M24 10a6 6 0 0 1 0 8"/>
+            </svg>
+            I'm a Returning Visitor
+          </button>
+
+          <!-- Pre-Registration -->
+          <button class="landing-btn landing-btn-secondary" data-navigate="prereg">
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="6" y="3" width="20" height="26" rx="3"/>
+              <path d="M12 15l3 3 6-6"/>
+              <line x1="12" y1="23" x2="20" y2="23"/>
+            </svg>
+            I Have a Pre-Registration
+          </button>
+        </div>
+
+        <div class="landing-watermark">Powered by VisitMe</div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================================================================
+       SCREEN 3: WALK-UP STEP 1 — IDENTITY
+       ================================================================== -->
+  <section class="kiosk-screen" data-screen="step1" role="tabpanel">
+    <div class="screen-scroll">
+      <div class="content-narrow">
+
+        <!-- Progress Bar: Step 1 active -->
+        <div class="progress-bar">
+          <div class="progress-step active">
+            <div class="progress-dot-row">
+              <div class="progress-line-left"></div>
+              <div class="progress-dot">
+                <span class="step-num">1</span>
+                <svg class="check-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3.5 8.5 6.5 11.5 12.5 5.5"/></svg>
+              </div>
+              <div class="progress-line-right"></div>
+            </div>
+            <span class="progress-label">Identity</span>
+          </div>
+          <div class="progress-step">
+            <div class="progress-dot-row">
+              <div class="progress-line-left"></div>
+              <div class="progress-dot">
+                <span class="step-num">2</span>
+                <svg class="check-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3.5 8.5 6.5 11.5 12.5 5.5"/></svg>
+              </div>
+              <div class="progress-line-right"></div>
+            </div>
+            <span class="progress-label">Host</span>
+          </div>
+          <div class="progress-step">
+            <div class="progress-dot-row">
+              <div class="progress-line-left"></div>
+              <div class="progress-dot">
+                <span class="step-num">3</span>
+                <svg class="check-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3.5 8.5 6.5 11.5 12.5 5.5"/></svg>
+              </div>
+              <div class="progress-line-right"></div>
+            </div>
+            <span class="progress-label">Prerequisites</span>
+          </div>
+          <div class="progress-step">
+            <div class="progress-dot-row">
+              <div class="progress-line-left"></div>
+              <div class="progress-dot">
+                <span class="step-num">4</span>
+                <svg class="check-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3.5 8.5 6.5 11.5 12.5 5.5"/></svg>
+              </div>
+              <div class="progress-line-right"></div>
+            </div>
+            <span class="progress-label">Photo</span>
+          </div>
+          <div class="progress-step">
+            <div class="progress-dot-row">
+              <div class="progress-line-left"></div>
+              <div class="progress-dot">
+                <span class="step-num">5</span>
+                <svg class="check-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3.5 8.5 6.5 11.5 12.5 5.5"/></svg>
+              </div>
+              <div class="progress-line-right"></div>
+            </div>
+            <span class="progress-label">Confirm</span>
+          </div>
+        </div>
+
+        <h2 class="step-heading">Let's get you checked in</h2>
+        <p class="step-subtext">Please enter your information</p>
+
+        <div class="form-grid">
+          <div class="input-group">
+            <label class="input-label">First Name *</label>
+            <input type="text" class="input-field" value="Marcus">
+          </div>
+          <div class="input-group">
+            <label class="input-label">Last Name *</label>
+            <input type="text" class="input-field" value="Johnson">
+          </div>
+          <div class="input-group full-width">
+            <label class="input-label">Email *</label>
+            <input type="email" class="input-field" value="marcus.johnson@axis.com">
+          </div>
+          <div class="input-group">
+            <label class="input-label">Phone <span style="color:var(--text-tertiary);font-weight:400">(optional)</span></label>
+            <input type="tel" class="input-field" placeholder="(555) 000-0000">
+          </div>
+          <div class="input-group">
+            <label class="input-label">Company *</label>
+            <input type="text" class="input-field" value="Axis Communications">
+          </div>
+        </div>
+
+        <div class="step-footer-stack">
+          <button class="btn btn-primary btn-full">Next</button>
+          <button class="text-link">Cancel</button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================================================================
+       SCREEN 4: WALK-UP STEP 2 — SELECT HOST
+       ================================================================== -->
+  <section class="kiosk-screen" data-screen="step2" role="tabpanel">
+    <div class="screen-scroll">
+      <div class="content-narrow">
+
+        <!-- Progress Bar: Step 2 active -->
+        <div class="progress-bar">
+          <div class="progress-step complete">
+            <div class="progress-dot-row">
+              <div class="progress-line-left"></div>
+              <div class="progress-dot">
+                <span class="step-num">1</span>
+                <svg class="check-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3.5 8.5 6.5 11.5 12.5 5.5"/></svg>
+              </div>
+              <div class="progress-line-right"></div>
+            </div>
+            <span class="progress-label">Identity</span>
+          </div>
+          <div class="progress-step active">
+            <div class="progress-dot-row">
+              <div class="progress-line-left"></div>
+              <div class="progress-dot">
+                <span class="step-num">2</span>
+                <svg class="check-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3.5 8.5 6.5 11.5 12.5 5.5"/></svg>
+              </div>
+              <div class="progress-line-right"></div>
+            </div>
+            <span class="progress-label">Host</span>
+          </div>
+          <div class="progress-step">
+            <div class="progress-dot-row">
+              <div class="progress-line-left"></div>
+              <div class="progress-dot">
+                <span class="step-num">3</span>
+                <svg class="check-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3.5 8.5 6.5 11.5 12.5 5.5"/></svg>
+              </div>
+              <div class="progress-line-right"></div>
+            </div>
+            <span class="progress-label">Prerequisites</span>
+          </div>
+          <div class="progress-step">
+            <div class="progress-dot-row">
+              <div class="progress-line-left"></div>
+              <div class="progress-dot">
+                <span class="step-num">4</span>
+                <svg class="check-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3.5 8.5 6.5 11.5 12.5 5.5"/></svg>
+              </div>
+              <div class="progress-line-right"></div>
+            </div>
+            <span class="progress-label">Photo</span>
+          </div>
+          <div class="progress-step">
+            <div class="progress-dot-row">
+              <div class="progress-line-left"></div>
+              <div class="progress-dot">
+                <span class="step-num">5</span>
+                <svg class="check-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3.5 8.5 6.5 11.5 12.5 5.5"/></svg>
+              </div>
+              <div class="progress-line-right"></div>
+            </div>
+            <span class="progress-label">Confirm</span>
+          </div>
+        </div>
+
+        <h2 class="step-heading">Who are you visiting?</h2>
+        <p class="step-subtext">Select your host from the list</p>
+
+        <!-- Search Input -->
+        <div class="search-input-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input type="text" class="input-field" placeholder="Search by name...">
+        </div>
+
+        <!-- Host Cards -->
+        <div class="host-list" id="hostList">
+          <div class="host-card selected" data-host="sarah">
+            <div class="avatar">SC</div>
+            <div class="host-card-info">
+              <div class="host-card-name">Sarah Chen</div>
+              <div class="host-card-detail">Security Director &mdash; Operations</div>
+            </div>
+            <div class="host-card-check">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3.5 8.5 6.5 11.5 12.5 5.5"/></svg>
+            </div>
+          </div>
+
+          <div class="host-card" data-host="david">
+            <div class="avatar">DR</div>
+            <div class="host-card-info">
+              <div class="host-card-name">David Rodriguez</div>
+              <div class="host-card-detail">Project Manager &mdash; Installations</div>
+            </div>
+            <div class="host-card-check">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3.5 8.5 6.5 11.5 12.5 5.5"/></svg>
+            </div>
+          </div>
+
+          <div class="host-card" data-host="emily">
+            <div class="avatar">EW</div>
+            <div class="host-card-info">
+              <div class="host-card-name">Emily Watson</div>
+              <div class="host-card-detail">Account Manager &mdash; Sales</div>
+            </div>
+            <div class="host-card-check">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3.5 8.5 6.5 11.5 12.5 5.5"/></svg>
+            </div>
+          </div>
+
+          <div class="host-card" data-host="james">
+            <div class="avatar">JM</div>
+            <div class="host-card-info">
+              <div class="host-card-name">James Mitchell</div>
+              <div class="host-card-detail">VP Engineering &mdash; Engineering</div>
+            </div>
+            <div class="host-card-check">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3.5 8.5 6.5 11.5 12.5 5.5"/></svg>
+            </div>
+          </div>
+
+          <div class="host-card" data-host="lisa">
+            <div class="avatar">LP</div>
+            <div class="host-card-info">
+              <div class="host-card-name">Lisa Park</div>
+              <div class="host-card-detail">Safety Coordinator &mdash; Compliance</div>
+            </div>
+            <div class="host-card-check">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3.5 8.5 6.5 11.5 12.5 5.5"/></svg>
+            </div>
+          </div>
+
+          <div class="host-card" data-host="robert">
+            <div class="avatar">RT</div>
+            <div class="host-card-info">
+              <div class="host-card-name">Robert Taylor</div>
+              <div class="host-card-detail">IT Manager &mdash; Technology</div>
+            </div>
+            <div class="host-card-check">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3.5 8.5 6.5 11.5 12.5 5.5"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-footer-row">
+          <button class="btn btn-ghost">Back</button>
+          <button class="btn btn-primary" style="flex:1; max-width:280px;">Next</button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================================================================
+       SCREEN 5: WALK-UP STEP 3 — PREREQUISITES
+       ================================================================== -->
+  <section class="kiosk-screen" data-screen="step3" role="tabpanel">
+    <div class="screen-scroll">
+      <div class="content-wide">
+
+        <!-- Progress Bar: Step 3 active -->
+        <div class="progress-bar">
+          <div class="progress-step complete">
+            <div class="progress-dot-row">
+              <div class="progress-line-left"></div>
+              <div class="progress-dot">
+                <span class="step-num">1</span>
+                <svg class="check-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3.5 8.5 6.5 11.5 12.5 5.5"/></svg>
+              </div>
+              <div class="progress-line-right"></div>
+            </div>
+            <span class="progress-label">Identity</span>
+          </div>
+          <div class="progress-step complete">
+            <div class="progress-dot-row">
+              <div class="progress-line-left"></div>
+              <div class="progress-dot">
+                <span class="step-num">2</span>
+                <svg class="check-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3.5 8.5 6.5 11.5 12.5 5.5"/></svg>
+              </div>
+              <div class="progress-line-right"></div>
+            </div>
+            <span class="progress-label">Host</span>
+          </div>
+          <div class="progress-step active">
+            <div class="progress-dot-row">
+              <div class="progress-line-left"></div>
+              <div class="progress-dot">
+                <span class="step-num">3</span>
+                <svg class="check-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3.5 8.5 6.5 11.5 12.5 5.5"/></svg>
+              </div>
+              <div class="progress-line-right"></div>
+            </div>
+            <span class="progress-label">Prerequisites</span>
+          </div>
+          <div class="progress-step">
+            <div class="progress-dot-row">
+              <div class="progress-line-left"></div>
+              <div class="progress-dot">
+                <span class="step-num">4</span>
+                <svg class="check-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3.5 8.5 6.5 11.5 12.5 5.5"/></svg>
+              </div>
+              <div class="progress-line-right"></div>
+            </div>
+            <span class="progress-label">Photo</span>
+          </div>
+          <div class="progress-step">
+            <div class="progress-dot-row">
+              <div class="progress-line-left"></div>
+              <div class="progress-dot">
+                <span class="step-num">5</span>
+                <svg class="check-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3.5 8.5 6.5 11.5 12.5 5.5"/></svg>
+              </div>
+              <div class="progress-line-right"></div>
+            </div>
+            <span class="progress-label">Confirm</span>
+          </div>
+        </div>
+
+        <h2 class="step-heading">Required Before Entry</h2>
+        <p class="step-subtext">Complete these requirements to proceed</p>
+
+        <div class="prereq-list">
+          <!-- 1. Safety Video -->
+          <div class="prereq-card">
+            <div class="prereq-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="5 3 19 12 5 21 5 3"/>
+              </svg>
+            </div>
+            <div class="prereq-info">
+              <div class="prereq-title">Safety Orientation Video</div>
+              <div class="prereq-desc">Watch a 3-minute safety video</div>
+              <div class="prereq-actions">
+                <span class="pill-badge pill-badge-warning">Not Started</span>
+              </div>
+            </div>
+            <div class="prereq-btn-wrap">
+              <button class="btn btn-primary btn-sm">Watch Now</button>
+            </div>
+          </div>
+
+          <!-- 2. NDA -->
+          <div class="prereq-card">
+            <div class="prereq-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="16" y1="13" x2="8" y2="13"/>
+                <line x1="16" y1="17" x2="8" y2="17"/>
+                <line x1="10" y1="9" x2="8" y2="9"/>
+              </svg>
+            </div>
+            <div class="prereq-info">
+              <div class="prereq-title">Non-Disclosure Agreement</div>
+              <div class="prereq-desc">Review and sign the visitor NDA</div>
+              <div class="prereq-actions">
+                <span class="pill-badge pill-badge-warning">Not Started</span>
+              </div>
+            </div>
+            <div class="prereq-btn-wrap">
+              <button class="btn btn-primary btn-sm">Review &amp; Sign</button>
+            </div>
+          </div>
+
+          <!-- 3. Photo ID (upcoming / dimmed) -->
+          <div class="prereq-card dimmed">
+            <div class="prereq-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                <circle cx="12" cy="13" r="4"/>
+              </svg>
+            </div>
+            <div class="prereq-info">
+              <div class="prereq-title">Photo Identification</div>
+              <div class="prereq-desc">We'll capture your photo next</div>
+              <div class="prereq-actions">
+                <span class="pill-badge pill-badge-gray">Upcoming</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-footer-row">
+          <button class="btn btn-ghost">Back</button>
+          <button class="btn btn-primary" style="flex:1; max-width:280px;" disabled>Next</button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================================================================
+       SCREEN 6: WALK-UP STEP 4 — PHOTO CAPTURE
+       ================================================================== -->
+  <section class="kiosk-screen" data-screen="step4" role="tabpanel">
+    <div class="screen-scroll">
+      <div class="content-narrow" style="text-align:center;">
+
+        <!-- Progress Bar: Step 4 active -->
+        <div class="progress-bar">
+          <div class="progress-step complete">
+            <div class="progress-dot-row">
+              <div class="progress-line-left"></div>
+              <div class="progress-dot">
+                <span class="step-num">1</span>
+                <svg class="check-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3.5 8.5 6.5 11.5 12.5 5.5"/></svg>
+              </div>
+              <div class="progress-line-right"></div>
+            </div>
+            <span class="progress-label">Identity</span>
+          </div>
+          <div class="progress-step complete">
+            <div class="progress-dot-row">
+              <div class="progress-line-left"></div>
+              <div class="progress-dot">
+                <span class="step-num">2</span>
+                <svg class="check-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3.5 8.5 6.5 11.5 12.5 5.5"/></svg>
+              </div>
+              <div class="progress-line-right"></div>
+            </div>
+            <span class="progress-label">Host</span>
+          </div>
+          <div class="progress-step complete">
+            <div class="progress-dot-row">
+              <div class="progress-line-left"></div>
+              <div class="progress-dot">
+                <span class="step-num">3</span>
+                <svg class="check-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3.5 8.5 6.5 11.5 12.5 5.5"/></svg>
+              </div>
+              <div class="progress-line-right"></div>
+            </div>
+            <span class="progress-label">Prerequisites</span>
+          </div>
+          <div class="progress-step active">
+            <div class="progress-dot-row">
+              <div class="progress-line-left"></div>
+              <div class="progress-dot">
+                <span class="step-num">4</span>
+                <svg class="check-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3.5 8.5 6.5 11.5 12.5 5.5"/></svg>
+              </div>
+              <div class="progress-line-right"></div>
+            </div>
+            <span class="progress-label">Photo</span>
+          </div>
+          <div class="progress-step">
+            <div class="progress-dot-row">
+              <div class="progress-line-left"></div>
+              <div class="progress-dot">
+                <span class="step-num">5</span>
+                <svg class="check-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3.5 8.5 6.5 11.5 12.5 5.5"/></svg>
+              </div>
+              <div class="progress-line-right"></div>
+            </div>
+            <span class="progress-label">Confirm</span>
+          </div>
+        </div>
+
+        <h2 class="step-heading">Smile for the Camera</h2>
+        <p class="step-subtext" style="margin-bottom:var(--space-xl);">Position yourself in front of the kiosk</p>
+
+        <div class="photo-viewport">
+          <div class="photo-viewport-icon">
+            <svg viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M62 57a5 5 0 0 1-5 5H15a5 5 0 0 1-5-5V25a5 5 0 0 1 5-5h8l4-6h18l4 6h8a5 5 0 0 1 5 5z"/>
+              <circle cx="36" cy="39" r="11"/>
+            </svg>
+          </div>
+          <div class="photo-guide-circle"></div>
+        </div>
+
+        <p class="photo-instruction">Position your face within the frame</p>
+
+        <div style="display:flex; gap:var(--space-md); justify-content:center; flex-wrap:wrap;">
+          <button class="btn btn-primary" style="flex:1; max-width:280px;">Take Photo</button>
+          <button class="btn btn-ghost" style="min-width:120px;">Skip</button>
+        </div>
+
+        <p class="photo-privacy">Your photo is stored securely and used only for identification during your visit</p>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================================================================
+       SCREEN 7: WALK-UP STEP 5 — CONFIRMATION
+       ================================================================== -->
+  <section class="kiosk-screen" data-screen="step5" role="tabpanel">
+    <div class="screen-scroll">
+      <div class="content-narrow" style="text-align:center;">
+
+        <!-- Progress Bar: All complete -->
+        <div class="progress-bar">
+          <div class="progress-step complete">
+            <div class="progress-dot-row">
+              <div class="progress-line-left"></div>
+              <div class="progress-dot">
+                <span class="step-num">1</span>
+                <svg class="check-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3.5 8.5 6.5 11.5 12.5 5.5"/></svg>
+              </div>
+              <div class="progress-line-right"></div>
+            </div>
+            <span class="progress-label">Identity</span>
+          </div>
+          <div class="progress-step complete">
+            <div class="progress-dot-row">
+              <div class="progress-line-left"></div>
+              <div class="progress-dot">
+                <span class="step-num">2</span>
+                <svg class="check-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3.5 8.5 6.5 11.5 12.5 5.5"/></svg>
+              </div>
+              <div class="progress-line-right"></div>
+            </div>
+            <span class="progress-label">Host</span>
+          </div>
+          <div class="progress-step complete">
+            <div class="progress-dot-row">
+              <div class="progress-line-left"></div>
+              <div class="progress-dot">
+                <span class="step-num">3</span>
+                <svg class="check-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3.5 8.5 6.5 11.5 12.5 5.5"/></svg>
+              </div>
+              <div class="progress-line-right"></div>
+            </div>
+            <span class="progress-label">Prerequisites</span>
+          </div>
+          <div class="progress-step complete">
+            <div class="progress-dot-row">
+              <div class="progress-line-left"></div>
+              <div class="progress-dot">
+                <span class="step-num">4</span>
+                <svg class="check-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3.5 8.5 6.5 11.5 12.5 5.5"/></svg>
+              </div>
+              <div class="progress-line-right"></div>
+            </div>
+            <span class="progress-label">Photo</span>
+          </div>
+          <div class="progress-step complete">
+            <div class="progress-dot-row">
+              <div class="progress-line-left"></div>
+              <div class="progress-dot">
+                <span class="step-num">5</span>
+                <svg class="check-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3.5 8.5 6.5 11.5 12.5 5.5"/></svg>
+              </div>
+              <div class="progress-line-right"></div>
+            </div>
+            <span class="progress-label">Confirm</span>
+          </div>
+        </div>
+
+        <!-- Success Animation -->
+        <div class="success-icon-wrap">
+          <div class="success-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="5 12 10 17 19 7"/>
+            </svg>
+          </div>
+        </div>
+
+        <h2 class="confirm-heading">You're All Set!</h2>
+        <p class="confirm-subtext">Your host has been notified</p>
+
+        <!-- Summary -->
+        <div class="confirm-summary">
+          <div class="confirm-row">
+            <span class="confirm-row-label">Visitor</span>
+            <span class="confirm-row-value">Marcus Johnson</span>
+          </div>
+          <div class="confirm-row">
+            <span class="confirm-row-label">Host</span>
+            <span class="confirm-row-value">Sarah Chen &mdash; Security Director</span>
+          </div>
+          <div class="confirm-row">
+            <span class="confirm-row-label">Site</span>
+            <span class="confirm-row-value">Louisville HQ</span>
+          </div>
+          <div class="confirm-row">
+            <span class="confirm-row-label">Visit Type</span>
+            <span class="confirm-row-value"><span class="pill-badge pill-badge-brand">Vendor</span></span>
+          </div>
+          <div class="confirm-row">
+            <span class="confirm-row-label">Check-in Time</span>
+            <span class="confirm-row-value">2:37 PM</span>
+          </div>
+          <div class="confirm-row">
+            <span class="confirm-row-label">Prerequisites</span>
+            <span class="confirm-row-value"><span class="pill-badge pill-badge-success">3/3 Complete</span></span>
+          </div>
+        </div>
+
+        <!-- Badge Preview -->
+        <div class="badge-preview">
+          <div class="badge-type">VISITOR</div>
+          <div class="badge-name">Marcus Johnson</div>
+        </div>
+
+        <!-- Actions -->
+        <div class="step-footer-stack" style="max-width:400px; margin:0 auto;">
+          <button class="btn btn-primary btn-full">Print Badge</button>
+          <button class="btn btn-outline btn-full">Done</button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================================================================
+       SCREEN 8: RETURNING VISITOR LOOKUP
+       ================================================================== -->
+  <section class="kiosk-screen" data-screen="returning" role="tabpanel">
+    <div class="screen-scroll">
+      <div class="content-narrow">
+
+        <h2 class="step-heading" style="margin-top:var(--space-xl);">Welcome Back!</h2>
+        <p class="step-subtext">Search for your previous visit</p>
+
+        <div class="search-input-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input type="text" class="input-field" placeholder="Enter your name, email, or phone..." value="Johnson" style="font-size:18px;">
+        </div>
+
+        <div class="result-list">
+          <div class="result-card">
+            <div class="avatar">MJ</div>
+            <div class="result-card-info">
+              <div class="result-card-name">Marcus Johnson</div>
+              <div class="result-card-email">marcus.johnson@axis.com</div>
+              <div class="result-card-date">Last visit: Mar 24, 2026</div>
+            </div>
+            <div class="result-card-chevron">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </div>
+          </div>
+
+          <div class="result-card">
+            <div class="avatar">LJ</div>
+            <div class="result-card-info">
+              <div class="result-card-name">Linda Johnson</div>
+              <div class="result-card-email">l.johnson@genelec.com</div>
+              <div class="result-card-date">Last visit: Mar 20, 2026</div>
+            </div>
+            <div class="result-card-chevron">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </div>
+          </div>
+
+          <div class="result-card">
+            <div class="avatar">RJ</div>
+            <div class="result-card-info">
+              <div class="result-card-name">Robert Johnson</div>
+              <div class="result-card-email">rjohnson@milestone.com</div>
+              <div class="result-card-date">Last visit: Mar 18, 2026</div>
+            </div>
+            <div class="result-card-chevron">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <div style="text-align:center; margin-top:var(--space-xl);">
+          <button class="text-link">Cancel</button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================================================================
+       SCREEN 9: PRE-REGISTRATION CHECK-IN
+       ================================================================== -->
+  <section class="kiosk-screen" data-screen="prereg" role="tabpanel">
+    <div class="screen-scroll">
+      <div class="content-narrow" style="text-align:center;">
+
+        <h2 class="step-heading" style="margin-top:var(--space-xl);">Pre-Registered Check-In</h2>
+        <p class="step-subtext">Scan your QR code or enter confirmation number</p>
+
+        <!-- QR Scanner Viewport -->
+        <div class="qr-viewport">
+          <div class="qr-corner tl"></div>
+          <div class="qr-corner tr"></div>
+          <div class="qr-corner bl"></div>
+          <div class="qr-corner br"></div>
+          <div class="qr-scan-line"></div>
+        </div>
+        <p class="qr-scanning-text">Scanning...</p>
+
+        <!-- OR Divider -->
+        <div class="divider-or">
+          <div class="divider-or-line"></div>
+          <span class="divider-or-text">OR</span>
+          <div class="divider-or-line"></div>
+        </div>
+
+        <!-- Confirmation Code -->
+        <input type="text" class="code-input" placeholder="Enter confirmation code" autocomplete="off" spellcheck="false">
+
+        <button class="btn btn-primary btn-full">Check In</button>
+
+        <div style="margin-top:var(--space-lg);">
+          <button class="text-link">Cancel</button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</div><!-- /.kiosk-shell -->
+
+
+<!-- =====================================================================
+     JAVASCRIPT
+     ====================================================================== -->
+<script>
+(function() {
+  'use strict';
+
+  // ── Screen Navigation ──────────────────────────────────────────────
+  var tabs = document.querySelectorAll('.screen-tab');
+  var screens = document.querySelectorAll('.kiosk-screen');
+
+  function showScreen(name) {
+    for (var i = 0; i < tabs.length; i++) {
+      if (tabs[i].dataset.screen === name) {
+        tabs[i].classList.add('active');
+      } else {
+        tabs[i].classList.remove('active');
+      }
+    }
+    for (var j = 0; j < screens.length; j++) {
+      if (screens[j].dataset.screen === name) {
+        screens[j].classList.add('active');
+      } else {
+        screens[j].classList.remove('active');
+      }
+    }
+    // Scroll to top of screen
+    window.scrollTo(0, 0);
+  }
+
+  for (var t = 0; t < tabs.length; t++) {
+    tabs[t].addEventListener('click', function() {
+      showScreen(this.dataset.screen);
+    });
+  }
+
+  // Landing page button navigation
+  var navBtns = document.querySelectorAll('[data-navigate]');
+  for (var n = 0; n < navBtns.length; n++) {
+    navBtns[n].addEventListener('click', function() {
+      showScreen(this.dataset.navigate);
+    });
+  }
+
+  // ── Theme Toggle ──────────────────────────────────────────────────
+  var themeBtn = document.getElementById('themeToggle');
+  var iconSun = themeBtn.querySelector('.icon-sun');
+  var iconMoon = themeBtn.querySelector('.icon-moon');
+
+  function syncThemeIcons() {
+    var dark = document.documentElement.classList.contains('dark');
+    iconSun.style.display = dark ? 'block' : 'none';
+    iconMoon.style.display = dark ? 'none' : 'block';
+  }
+
+  themeBtn.addEventListener('click', function() {
+    document.documentElement.classList.toggle('dark');
+    syncThemeIcons();
+  });
+
+  syncThemeIcons();
+
+  // ── Live Clock ────────────────────────────────────────────────────
+  var clockEl = document.getElementById('liveClock');
+  var dateEl = document.getElementById('liveDate');
+  var days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  var months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+  function tick() {
+    var now = new Date();
+    var h = now.getHours();
+    var m = now.getMinutes();
+    var ampm = h >= 12 ? 'PM' : 'AM';
+    h = h % 12 || 12;
+    clockEl.textContent = h + ':' + (m < 10 ? '0' : '') + m + ' ' + ampm;
+    dateEl.textContent = days[now.getDay()] + ', ' + months[now.getMonth()] + ' ' + now.getDate() + ', ' + now.getFullYear();
+  }
+
+  tick();
+  setInterval(tick, 1000);
+
+  // ── Host Card Selection ───────────────────────────────────────────
+  var hostList = document.getElementById('hostList');
+  if (hostList) {
+    hostList.addEventListener('click', function(e) {
+      var card = e.target.closest('.host-card');
+      if (!card) return;
+      var cards = hostList.querySelectorAll('.host-card');
+      for (var c = 0; c < cards.length; c++) {
+        cards[c].classList.remove('selected');
+      }
+      card.classList.add('selected');
+    });
+  }
+
+  // ── Activation Code Input (auto-dash) ─────────────────────────────
+  var activationInput = document.getElementById('activationInput');
+  if (activationInput) {
+    activationInput.addEventListener('input', function() {
+      var raw = this.value.replace(/[^A-Za-z0-9]/g, '').toUpperCase();
+      if (raw.length > 8) raw = raw.substring(0, 8);
+      if (raw.length > 4) {
+        this.value = raw.substring(0, 4) + '-' + raw.substring(4);
+      } else {
+        this.value = raw;
+      }
+    });
+  }
+
+})();
+</script>
+</body>
+</html>

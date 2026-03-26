@@ -1,0 +1,3049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VisitMe — Detail Screens</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Urbanist:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   CSS CUSTOM PROPERTIES — LIGHT MODE (default)
+   ============================================================ */
+:root {
+  --bg: #F6F7F9;
+  --surface: #FFFFFF;
+  --surface-raised: #F0F2F5;
+  --border: #E8ECF0;
+  --text-primary: #000B27;
+  --text-secondary: #333A4A;
+  --text-tertiary: #8A90A0;
+  --brand: #0865C7;
+  --brand-soft: rgba(8,101,199,0.08);
+  --accent: #AFC2E7;
+  --success: #059669;
+  --success-soft: rgba(5,150,105,0.10);
+  --warning: #D97706;
+  --warning-soft: rgba(217,119,6,0.10);
+  --danger: #DC2626;
+  --danger-soft: rgba(220,38,38,0.10);
+  --shadow-sm: 0 1px 3px rgba(0,11,39,0.06);
+  --shadow-md: 0 4px 12px rgba(0,11,39,0.08);
+  --toggle-bg: #E8ECF0;
+  --toggle-knob: #FFFFFF;
+  --timeline-line: #E8ECF0;
+  --bar-bg: #F0F2F5;
+  --font-heading: 'Urbanist', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+/* ============================================================
+   CSS CUSTOM PROPERTIES — DARK MODE
+   ============================================================ */
+html.dark {
+  --bg: #000B27;
+  --surface: #0A1A3A;
+  --surface-raised: #122448;
+  --border: #1E3A5F;
+  --text-primary: #F6F7F9;
+  --text-secondary: #AFC2E7;
+  --text-tertiary: #6B82A8;
+  --brand: #AFC2E7;
+  --brand-soft: rgba(175,194,231,0.10);
+  --accent: #AFC2E7;
+  --success: #10B981;
+  --success-soft: rgba(16,185,129,0.12);
+  --warning: #F59E0B;
+  --warning-soft: rgba(245,158,11,0.12);
+  --danger: #EF4444;
+  --danger-soft: rgba(239,68,68,0.12);
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.4);
+  --toggle-bg: #1E3A5F;
+  --toggle-knob: #AFC2E7;
+  --timeline-line: #1E3A5F;
+  --bar-bg: #122448;
+}
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  font-family: var(--font-body);
+  font-size: 14px;
+  background: var(--bg);
+  color: var(--text-primary);
+  transition: background 0.25s ease, color 0.25s ease;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg);
+  transition: background 0.25s ease;
+}
+
+/* ============================================================
+   HEADER BAR
+   ============================================================ */
+.header-bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 32px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.header-bar h1 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--text-primary);
+  letter-spacing: -0.3px;
+}
+
+.header-bar h1 span {
+  color: var(--brand);
+}
+
+/* Dark mode toggle */
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.theme-toggle-track {
+  width: 48px;
+  height: 26px;
+  border-radius: 100px;
+  background: var(--toggle-bg);
+  position: relative;
+  transition: background 0.25s ease;
+}
+
+.theme-toggle-knob {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--toggle-knob);
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  transition: transform 0.25s ease, background 0.25s ease;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.18);
+}
+
+html.dark .theme-toggle-knob {
+  transform: translateX(22px);
+}
+
+.theme-icon {
+  font-size: 18px;
+  line-height: 1;
+  transition: opacity 0.2s ease;
+}
+
+.theme-icon-sun { display: none; }
+.theme-icon-moon { display: inline; }
+html.dark .theme-icon-sun { display: inline; }
+html.dark .theme-icon-moon { display: none; }
+
+/* ============================================================
+   TAB NAVIGATION
+   ============================================================ */
+.tab-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 16px 32px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.tab-btn {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 13px;
+  padding: 7px 18px;
+  border-radius: 100px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.tab-btn:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+
+.tab-btn.active {
+  background: var(--brand);
+  color: #FFFFFF;
+  border-color: var(--brand);
+}
+
+html.dark .tab-btn.active {
+  background: var(--brand);
+  color: #000B27;
+}
+
+/* ============================================================
+   CONTENT AREA
+   ============================================================ */
+.content {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 32px 64px;
+}
+
+.screen { display: none; }
+.screen.active { display: block; }
+
+/* ============================================================
+   BREADCRUMB
+   ============================================================ */
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text-tertiary);
+  margin-bottom: 20px;
+}
+
+.breadcrumb a {
+  color: var(--brand);
+  text-decoration: none;
+  transition: opacity 0.15s ease;
+}
+
+.breadcrumb a:hover { opacity: 0.7; }
+
+.breadcrumb .chevron {
+  font-size: 11px;
+  color: var(--text-tertiary);
+}
+
+/* ============================================================
+   PAGE HEADER
+   ============================================================ */
+.page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.page-header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.page-header-text h2 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 26px;
+  color: var(--text-primary);
+  letter-spacing: -0.4px;
+  line-height: 1.2;
+}
+
+.page-header-text .subtitle {
+  font-size: 13px;
+  color: var(--text-tertiary);
+  margin-top: 4px;
+}
+
+.page-header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ============================================================
+   AVATAR
+   ============================================================ */
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  color: #FFFFFF;
+  flex-shrink: 0;
+}
+
+.avatar-sm { width: 32px; height: 32px; font-size: 12px; }
+.avatar-md { width: 40px; height: 40px; font-size: 14px; }
+.avatar-lg { width: 64px; height: 64px; font-size: 22px; }
+
+.avatar-brand { background: var(--brand); }
+html.dark .avatar-brand { color: #000B27; }
+.avatar-success { background: var(--success); }
+.avatar-warning { background: var(--warning); }
+.avatar-danger { background: var(--danger); }
+.avatar-accent { background: #6366F1; }
+
+/* ============================================================
+   PILLS / BADGES
+   ============================================================ */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 12px;
+  padding: 4px 12px;
+  border-radius: 100px;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+.pill-success { background: var(--success-soft); color: var(--success); }
+.pill-warning { background: var(--warning-soft); color: var(--warning); }
+.pill-danger  { background: var(--danger-soft);  color: var(--danger); }
+.pill-brand   { background: var(--brand-soft);   color: var(--brand); }
+.pill-neutral { background: var(--surface-raised); color: var(--text-secondary); border: 1px solid var(--border); }
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 13px;
+  padding: 8px 20px;
+  border-radius: 100px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: var(--brand);
+  color: #FFFFFF;
+  border-color: var(--brand);
+}
+html.dark .btn-primary { color: #000B27; }
+.btn-primary:hover { opacity: 0.9; box-shadow: var(--shadow-sm); }
+
+.btn-outline {
+  background: transparent;
+  color: var(--text-secondary);
+  border-color: var(--border);
+}
+.btn-outline:hover { border-color: var(--brand); color: var(--brand); }
+
+.btn-success {
+  background: var(--success);
+  color: #FFFFFF;
+  border-color: var(--success);
+}
+.btn-success:hover { opacity: 0.9; }
+
+.btn-danger {
+  background: transparent;
+  color: var(--danger);
+  border-color: var(--danger);
+}
+.btn-danger:hover { background: var(--danger); color: #FFFFFF; }
+
+.btn-danger-fill {
+  background: var(--danger);
+  color: #FFFFFF;
+  border-color: var(--danger);
+}
+.btn-danger-fill:hover { opacity: 0.9; }
+
+.btn-sm { padding: 5px 14px; font-size: 12px; }
+
+/* ============================================================
+   CARDS
+   ============================================================ */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+  transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.card-header h3 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--text-primary);
+}
+
+.card-body { padding: 16px 20px; }
+
+/* ============================================================
+   STAT CARDS
+   ============================================================ */
+.stat-grid {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.stat-grid-3 { grid-template-columns: repeat(3, 1fr); }
+.stat-grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.25s ease;
+}
+
+.stat-card .stat-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+
+.stat-card .stat-value {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 28px;
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+.stat-card .stat-sub {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  margin-top: 6px;
+}
+
+/* ============================================================
+   TWO-COLUMN LAYOUT
+   ============================================================ */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.two-col-wide-left {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 20px;
+}
+
+.col-stack { display: flex; flex-direction: column; gap: 20px; }
+
+/* ============================================================
+   TABLES
+   ============================================================ */
+.table-wrap { overflow-x: auto; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+table th {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--text-tertiary);
+  text-align: left;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+table td {
+  font-size: 13px;
+  color: var(--text-primary);
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+table tbody tr:last-child td { border-bottom: none; }
+
+table tbody tr {
+  transition: background 0.15s ease;
+}
+
+table tbody tr:hover {
+  background: var(--surface-raised);
+}
+
+.table-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.text-link {
+  color: var(--brand);
+  text-decoration: none;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.text-link:hover { opacity: 0.7; }
+
+.text-danger { color: var(--danger); }
+
+/* ============================================================
+   STATUS DOT
+   ============================================================ */
+.status-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 6px;
+  flex-shrink: 0;
+}
+
+.status-dot-success { background: var(--success); }
+.status-dot-warning { background: var(--warning); }
+.status-dot-danger  { background: var(--danger); }
+.status-dot-neutral { background: var(--text-tertiary); }
+
+/* ============================================================
+   TIMELINE (Visit Detail)
+   ============================================================ */
+.timeline {
+  position: relative;
+  padding-left: 36px;
+  margin: 0;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 13px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: var(--timeline-line);
+  transition: background 0.25s ease;
+}
+
+.timeline-item {
+  position: relative;
+  padding-bottom: 28px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.timeline-item:last-child { padding-bottom: 0; }
+
+.timeline-dot {
+  position: absolute;
+  left: -36px;
+  top: 2px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  z-index: 1;
+  flex-shrink: 0;
+  border: 3px solid var(--surface);
+  transition: border-color 0.25s ease;
+}
+
+.timeline-dot-brand  { background: var(--brand-soft); color: var(--brand); }
+.timeline-dot-success { background: var(--success-soft); color: var(--success); }
+.timeline-dot-future {
+  background: var(--surface);
+  color: var(--text-tertiary);
+  border: 2px dashed var(--text-tertiary) !important;
+}
+
+.timeline-time {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-tertiary);
+  min-width: 70px;
+  padding-top: 4px;
+}
+
+.timeline-content {
+  flex: 1;
+}
+
+.timeline-title {
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--text-primary);
+  line-height: 1.5;
+}
+
+.timeline-subtitle {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  margin-top: 2px;
+}
+
+/* ============================================================
+   TOGGLE SWITCH
+   ============================================================ */
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.toggle-row:last-child { border-bottom: none; }
+
+.toggle-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.toggle-sublabel {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  margin-top: 2px;
+}
+
+.toggle-switch {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.toggle-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+  position: absolute;
+}
+
+.toggle-slider {
+  position: absolute;
+  inset: 0;
+  background: var(--toggle-bg);
+  border-radius: 100px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.toggle-slider::before {
+  content: '';
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  left: 3px;
+  top: 3px;
+  background: #FFFFFF;
+  border-radius: 50%;
+  transition: transform 0.2s ease;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+}
+
+.toggle-switch input:checked + .toggle-slider {
+  background: var(--brand);
+}
+
+.toggle-switch input:checked + .toggle-slider::before {
+  transform: translateX(20px);
+}
+
+/* ============================================================
+   UPLOAD AREA
+   ============================================================ */
+.upload-area {
+  border: 2px dashed var(--border);
+  border-radius: 12px;
+  padding: 28px;
+  text-align: center;
+  color: var(--text-tertiary);
+  font-size: 13px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.upload-area:hover {
+  border-color: var(--brand);
+  background: var(--brand-soft);
+}
+
+.upload-area .upload-icon {
+  font-size: 28px;
+  margin-bottom: 8px;
+  display: block;
+}
+
+/* ============================================================
+   SUB-TABS (pill style)
+   ============================================================ */
+.sub-tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+
+.sub-tab {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 13px;
+  padding: 6px 16px;
+  border-radius: 100px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.sub-tab:hover { border-color: var(--brand); color: var(--brand); }
+.sub-tab.active { background: var(--brand-soft); color: var(--brand); border-color: var(--brand); }
+
+/* ============================================================
+   PROGRESS RING
+   ============================================================ */
+.progress-ring-wrap {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 16px 0;
+}
+
+.progress-ring {
+  position: relative;
+  width: 100px;
+  height: 100px;
+  flex-shrink: 0;
+}
+
+.progress-ring svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.progress-ring .ring-bg {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 8;
+}
+
+.progress-ring .ring-fill {
+  fill: none;
+  stroke: var(--success);
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-dasharray: 251;
+  stroke-dashoffset: 251;
+  transition: stroke-dashoffset 1s ease;
+}
+
+.progress-ring .ring-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 22px;
+  color: var(--text-primary);
+}
+
+/* ============================================================
+   PERMISSIONS GRID
+   ============================================================ */
+.perm-grid { width: 100%; }
+
+.perm-category {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--text-primary);
+  padding: 14px 16px 8px;
+  background: var(--surface-raised);
+  border-bottom: 1px solid var(--border);
+  transition: background 0.25s ease;
+}
+
+.perm-row {
+  display: flex;
+  align-items: center;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.perm-row:last-child { border-bottom: none; }
+
+.perm-label {
+  flex: 1;
+  font-size: 13px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.perm-icon {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.perm-granted {
+  color: var(--success);
+  background: var(--success-soft);
+}
+
+.perm-denied {
+  color: var(--danger);
+  background: var(--danger-soft);
+}
+
+/* ============================================================
+   APPROVAL CARDS
+   ============================================================ */
+.approval-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 12px;
+  transition: all 0.25s ease;
+}
+
+.approval-card.urgent {
+  border-left: 3px solid var(--danger);
+}
+
+.approval-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.approval-icon-doc { background: var(--brand-soft); color: var(--brand); }
+.approval-icon-visit { background: var(--success-soft); color: var(--success); }
+.approval-icon-access { background: var(--warning-soft); color: var(--warning); }
+
+.approval-body { flex: 1; }
+.approval-body h4 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.approval-meta {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 4px;
+  align-items: center;
+}
+
+.approval-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+  align-self: center;
+}
+
+/* ============================================================
+   BAR CHART (CSS-only)
+   ============================================================ */
+.bar-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  height: 200px;
+  padding: 0 8px;
+  margin-top: 16px;
+}
+
+.bar-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  height: 100%;
+  justify-content: flex-end;
+}
+
+.bar {
+  width: 100%;
+  max-width: 56px;
+  border-radius: 6px 6px 0 0;
+  background: var(--brand);
+  position: relative;
+  animation: barGrow 0.8s ease forwards;
+  transform-origin: bottom;
+}
+
+html.dark .bar { background: var(--accent); }
+
+@keyframes barGrow {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+.bar-col:nth-child(1) .bar { animation-delay: 0s; }
+.bar-col:nth-child(2) .bar { animation-delay: 0.08s; }
+.bar-col:nth-child(3) .bar { animation-delay: 0.16s; }
+.bar-col:nth-child(4) .bar { animation-delay: 0.24s; }
+.bar-col:nth-child(5) .bar { animation-delay: 0.32s; }
+.bar-col:nth-child(6) .bar { animation-delay: 0.40s; }
+.bar-col:nth-child(7) .bar { animation-delay: 0.48s; }
+
+.bar-value {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.bar-label {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  font-weight: 500;
+}
+
+/* ============================================================
+   INFO ROWS
+   ============================================================ */
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.info-row:last-child { border-bottom: none; }
+
+.info-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.info-value {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+  text-align: right;
+}
+
+/* ============================================================
+   DATE PILLS
+   ============================================================ */
+.date-pills {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+/* ============================================================
+   KIOSK ITEM
+   ============================================================ */
+.kiosk-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.kiosk-item:last-child { border-bottom: none; }
+
+.kiosk-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.kiosk-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: var(--brand-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--brand);
+  font-size: 16px;
+}
+
+/* ============================================================
+   PREREQ ITEM
+   ============================================================ */
+.prereq-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.prereq-item:last-child { border-bottom: none; }
+
+.prereq-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.prereq-icon-check { background: var(--success-soft); color: var(--success); }
+
+/* ============================================================
+   IDENTITY CARD (Member Detail)
+   ============================================================ */
+.identity-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.identity-card {
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  text-align: center;
+  transition: all 0.25s ease;
+}
+
+.identity-card .id-icon {
+  font-size: 24px;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.identity-card .id-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.identity-card .id-status {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.id-verified { color: var(--success); }
+
+/* ============================================================
+   CONFIG SLIDER
+   ============================================================ */
+.slider-row {
+  padding: 12px 0;
+}
+
+.slider-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.slider-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.slider-value {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--brand);
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 100px;
+  background: var(--border);
+  outline: none;
+  transition: background 0.25s ease;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--brand);
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--brand);
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 860px) {
+  .two-col, .two-col-wide-left { grid-template-columns: 1fr; }
+  .stat-grid-3, .stat-grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .identity-cards { grid-template-columns: 1fr; }
+  .content { padding: 16px; }
+  .header-bar, .tab-nav { padding-left: 16px; padding-right: 16px; }
+  .approval-card { flex-direction: column; }
+  .approval-actions { align-self: flex-start; }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 100px; }
+</style>
+</head>
+
+<body>
+
+<!-- ============================================================
+     HEADER BAR
+     ============================================================ -->
+<header class="header-bar">
+  <h1><span>VisitMe</span> Detail Screens</h1>
+  <div class="theme-toggle" onclick="toggleTheme()">
+    <span class="theme-icon theme-icon-moon">&#9790;</span>
+    <span class="theme-icon theme-icon-sun">&#9788;</span>
+    <div class="theme-toggle-track">
+      <div class="theme-toggle-knob"></div>
+    </div>
+  </div>
+</header>
+
+<!-- ============================================================
+     TAB NAVIGATION
+     ============================================================ -->
+<nav class="tab-nav">
+  <button class="tab-btn active" data-screen="site">Site Detail</button>
+  <button class="tab-btn" data-screen="visit">Visit Detail</button>
+  <button class="tab-btn" data-screen="kiosk">Kiosk Detail</button>
+  <button class="tab-btn" data-screen="member">Member Detail</button>
+  <button class="tab-btn" data-screen="prereq">Prerequisite Detail</button>
+  <button class="tab-btn" data-screen="role">Role Detail</button>
+  <button class="tab-btn" data-screen="approvals">Approvals</button>
+  <button class="tab-btn" data-screen="reports">Reports</button>
+</nav>
+
+<!-- ============================================================
+     CONTENT WRAPPER
+     ============================================================ -->
+<main class="content">
+
+<!-- ============================================================
+     SCREEN 1: SITE DETAIL
+     ============================================================ -->
+<section class="screen active" id="screen-site">
+
+  <div class="breadcrumb">
+    <a href="#">Sites</a>
+    <span class="chevron">&#8250;</span>
+    <span>Louisville HQ</span>
+  </div>
+
+  <div class="page-header">
+    <div class="page-header-left">
+      <div class="page-header-text">
+        <h2>Louisville HQ</h2>
+        <div class="subtitle">123 Main St, Louisville, KY 40202</div>
+      </div>
+      <span class="pill pill-success">&#9679; Active</span>
+    </div>
+    <div class="page-header-right">
+      <button class="btn btn-outline">Edit</button>
+    </div>
+  </div>
+
+  <div class="stat-grid stat-grid-3">
+    <div class="stat-card">
+      <div class="stat-label">Active Visits</div>
+      <div class="stat-value">4</div>
+      <div class="stat-sub">2 checked in today</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Assigned Hosts</div>
+      <div class="stat-value">8</div>
+      <div class="stat-sub">3 currently available</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Kiosks</div>
+      <div class="stat-value">2</div>
+      <div class="stat-sub">Both online</div>
+    </div>
+  </div>
+
+  <div class="two-col-wide-left">
+    <div class="col-stack">
+
+      <!-- Assigned Hosts -->
+      <div class="card">
+        <div class="card-header">
+          <h3>Assigned Hosts</h3>
+          <button class="btn btn-sm btn-outline">+ Add Host</button>
+        </div>
+        <div class="card-body table-wrap">
+          <table>
+            <thead>
+              <tr><th>Host</th><th>Email</th><th>Role</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><div class="table-user"><span class="avatar avatar-sm avatar-brand">SC</span> Sarah Chen</div></td>
+                <td>sarah.chen@visitme.io</td>
+                <td><span class="pill pill-brand">Admin</span></td>
+              </tr>
+              <tr>
+                <td><div class="table-user"><span class="avatar avatar-sm avatar-success">JH</span> James Harlan</div></td>
+                <td>james.harlan@visitme.io</td>
+                <td><span class="pill pill-brand">Manager</span></td>
+              </tr>
+              <tr>
+                <td><div class="table-user"><span class="avatar avatar-sm avatar-warning">RP</span> Rachel Park</div></td>
+                <td>rachel.park@visitme.io</td>
+                <td><span class="pill pill-neutral">Receptionist</span></td>
+              </tr>
+              <tr>
+                <td><div class="table-user"><span class="avatar avatar-sm avatar-accent">DW</span> David Wilson</div></td>
+                <td>david.wilson@visitme.io</td>
+                <td><span class="pill pill-neutral">Receptionist</span></td>
+              </tr>
+              <tr>
+                <td><div class="table-user"><span class="avatar avatar-sm avatar-danger">MT</span> Maria Torres</div></td>
+                <td>maria.torres@visitme.io</td>
+                <td><span class="pill pill-brand">Manager</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Active Visits -->
+      <div class="card">
+        <div class="card-header">
+          <h3>Active Visits</h3>
+          <span class="pill pill-success">4 active</span>
+        </div>
+        <div class="card-body table-wrap">
+          <table>
+            <thead>
+              <tr><th>Visitor</th><th>Host</th><th>Check-in</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><div class="table-user"><span class="avatar avatar-sm avatar-brand">MJ</span> Marcus Johnson</div></td>
+                <td>Sarah Chen</td>
+                <td>10:15 AM</td>
+                <td><span class="pill pill-success">Checked In</span></td>
+              </tr>
+              <tr>
+                <td><div class="table-user"><span class="avatar avatar-sm avatar-success">AL</span> Amy Liu</div></td>
+                <td>James Harlan</td>
+                <td>9:30 AM</td>
+                <td><span class="pill pill-success">Checked In</span></td>
+              </tr>
+              <tr>
+                <td><div class="table-user"><span class="avatar avatar-sm avatar-warning">RK</span> Robert Kim</div></td>
+                <td>Rachel Park</td>
+                <td>11:00 AM</td>
+                <td><span class="pill pill-warning">Pre-registered</span></td>
+              </tr>
+              <tr>
+                <td><div class="table-user"><span class="avatar avatar-sm avatar-accent">NP</span> Nina Patel</div></td>
+                <td>Maria Torres</td>
+                <td>10:45 AM</td>
+                <td><span class="pill pill-success">Checked In</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="col-stack">
+
+      <!-- Kiosks -->
+      <div class="card">
+        <div class="card-header"><h3>Kiosks</h3></div>
+        <div class="card-body">
+          <div class="kiosk-item">
+            <div class="kiosk-info">
+              <div class="kiosk-icon">&#9783;</div>
+              <div>
+                <div style="font-weight:500;font-size:13px;color:var(--text-primary)">Lobby Kiosk</div>
+                <div style="font-size:12px;color:var(--text-tertiary)">Main entrance</div>
+              </div>
+            </div>
+            <span class="pill pill-success"><span class="status-dot status-dot-success"></span>Online</span>
+          </div>
+          <div class="kiosk-item">
+            <div class="kiosk-info">
+              <div class="kiosk-icon">&#9783;</div>
+              <div>
+                <div style="font-weight:500;font-size:13px;color:var(--text-primary)">Loading Dock Kiosk</div>
+                <div style="font-size:12px;color:var(--text-tertiary)">Rear entrance</div>
+              </div>
+            </div>
+            <span class="pill pill-success"><span class="status-dot status-dot-success"></span>Online</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Prerequisites -->
+      <div class="card">
+        <div class="card-header"><h3>Prerequisites</h3></div>
+        <div class="card-body">
+          <div class="prereq-item">
+            <div class="prereq-icon prereq-icon-check">&#10003;</div>
+            <div>
+              <div style="font-weight:500;font-size:13px;color:var(--text-primary)">Non-Disclosure Agreement</div>
+              <div style="font-size:12px;color:var(--text-tertiary)">Required for all visitors</div>
+            </div>
+          </div>
+          <div class="prereq-item">
+            <div class="prereq-icon prereq-icon-check">&#10003;</div>
+            <div>
+              <div style="font-weight:500;font-size:13px;color:var(--text-primary)">Safety Training Video</div>
+              <div style="font-size:12px;color:var(--text-tertiary)">Required for vendors</div>
+            </div>
+          </div>
+          <div class="prereq-item">
+            <div class="prereq-icon prereq-icon-check">&#10003;</div>
+            <div>
+              <div style="font-weight:500;font-size:13px;color:var(--text-primary)">Photo ID Verification</div>
+              <div style="font-size:12px;color:var(--text-tertiary)">Required for all visitors</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Site Settings -->
+      <div class="card">
+        <div class="card-header"><h3>Site Settings</h3></div>
+        <div class="card-body">
+          <div class="info-row">
+            <span class="info-label">Timezone</span>
+            <span class="info-value">Eastern (ET)</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Default Visit Type</span>
+            <span class="info-value">General Visitor</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Address</span>
+            <span class="info-value">123 Main St, Louisville, KY 40202</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Capacity Limit</span>
+            <span class="info-value">50 concurrent visitors</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+
+
+<!-- ============================================================
+     SCREEN 2: VISIT DETAIL
+     ============================================================ -->
+<section class="screen" id="screen-visit">
+
+  <div class="breadcrumb">
+    <a href="#">Visits</a>
+    <span class="chevron">&#8250;</span>
+    <span>Visit #1247</span>
+  </div>
+
+  <div class="page-header">
+    <div class="page-header-left">
+      <span class="avatar avatar-lg avatar-brand">MJ</span>
+      <div class="page-header-text">
+        <h2>Marcus Johnson</h2>
+        <div class="subtitle">Visiting <strong style="color:var(--text-primary)">Sarah Chen</strong> at <strong style="color:var(--text-primary)">Louisville HQ</strong></div>
+      </div>
+      <span class="pill pill-success">&#9679; Checked In</span>
+    </div>
+    <div class="page-header-right">
+      <button class="btn btn-danger">Check Out</button>
+    </div>
+  </div>
+
+  <!-- Timeline -->
+  <div class="card" style="margin-bottom:24px">
+    <div class="card-header"><h3>Visit Timeline</h3></div>
+    <div class="card-body">
+      <div class="timeline">
+
+        <div class="timeline-item">
+          <div class="timeline-dot timeline-dot-brand">&#128197;</div>
+          <div class="timeline-time">9:00 AM</div>
+          <div class="timeline-content">
+            <div class="timeline-title">Visit scheduled by Sarah Chen</div>
+            <div class="timeline-subtitle">Pre-registration initiated for vendor visit</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot timeline-dot-brand">&#9993;</div>
+          <div class="timeline-time">9:45 AM</div>
+          <div class="timeline-content">
+            <div class="timeline-title">Pre-registration email sent</div>
+            <div class="timeline-subtitle">Sent to marcus.johnson@axiscomms.com</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot timeline-dot-success">&#128196;</div>
+          <div class="timeline-time">10:02 AM</div>
+          <div class="timeline-content">
+            <div class="timeline-title">Visitor completed NDA</div>
+            <div class="timeline-subtitle">Non-Disclosure Agreement signed electronically</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot timeline-dot-success">&#10003;</div>
+          <div class="timeline-time">10:15 AM</div>
+          <div class="timeline-content">
+            <div class="timeline-title">Checked in at Lobby Kiosk</div>
+            <div class="timeline-subtitle">Badge #247 issued &middot; Photo captured</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot timeline-dot-future">&#9203;</div>
+          <div class="timeline-time">2:00 PM</div>
+          <div class="timeline-content">
+            <div class="timeline-title" style="color:var(--text-tertiary)">Expected checkout</div>
+            <div class="timeline-subtitle">Scheduled end of visit</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="col-stack">
+
+      <!-- Visitor Info -->
+      <div class="card">
+        <div class="card-header"><h3>Visitor Information</h3></div>
+        <div class="card-body">
+          <div class="info-row">
+            <span class="info-label">Full Name</span>
+            <span class="info-value">Marcus Johnson</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Company</span>
+            <span class="info-value">Axis Communications</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Email</span>
+            <span class="info-value">marcus.johnson@axiscomms.com</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Phone</span>
+            <span class="info-value">(502) 555-0147</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Title</span>
+            <span class="info-value">Field Engineer</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visit Details -->
+      <div class="card">
+        <div class="card-header"><h3>Visit Details</h3></div>
+        <div class="card-body">
+          <div class="info-row">
+            <span class="info-label">Visit Type</span>
+            <span class="pill pill-brand">Vendor</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Purpose</span>
+            <span class="info-value">Camera installation and configuration</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Notes</span>
+            <span class="info-value" style="max-width:280px;text-align:right">Installing 4x Axis P3245-V dome cameras in server room corridor. Requires escort to restricted areas.</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Visit ID</span>
+            <span class="info-value" style="font-family:monospace;color:var(--text-tertiary)">#1247</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="col-stack">
+
+      <!-- Prerequisites -->
+      <div class="card">
+        <div class="card-header"><h3>Prerequisites</h3></div>
+        <div class="card-body">
+          <div class="prereq-item">
+            <div class="prereq-icon prereq-icon-check">&#10003;</div>
+            <div style="flex:1">
+              <div style="font-weight:500;font-size:13px;color:var(--text-primary)">Non-Disclosure Agreement</div>
+              <div style="font-size:12px;color:var(--text-tertiary)">Signed Mar 26, 10:02 AM</div>
+            </div>
+            <span class="pill pill-success">Completed</span>
+          </div>
+          <div class="prereq-item">
+            <div class="prereq-icon prereq-icon-check">&#10003;</div>
+            <div style="flex:1">
+              <div style="font-weight:500;font-size:13px;color:var(--text-primary)">Safety Training</div>
+              <div style="font-size:12px;color:var(--text-tertiary)">Completed Mar 25, 4:30 PM</div>
+            </div>
+            <span class="pill pill-success">Completed</span>
+          </div>
+          <div class="prereq-item">
+            <div class="prereq-icon prereq-icon-check">&#10003;</div>
+            <div style="flex:1">
+              <div style="font-weight:500;font-size:13px;color:var(--text-primary)">Photo ID Verification</div>
+              <div style="font-size:12px;color:var(--text-tertiary)">Captured at Lobby Kiosk</div>
+            </div>
+            <span class="pill pill-success">Verified</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Host Info -->
+      <div class="card">
+        <div class="card-header"><h3>Host Information</h3></div>
+        <div class="card-body">
+          <div class="info-row">
+            <span class="info-label">Host</span>
+            <span class="info-value">Sarah Chen</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Department</span>
+            <span class="info-value">Security Operations</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Email</span>
+            <span class="info-value">sarah.chen@visitme.io</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Notified</span>
+            <span class="pill pill-success">Yes</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+
+
+<!-- ============================================================
+     SCREEN 3: KIOSK DETAIL
+     ============================================================ -->
+<section class="screen" id="screen-kiosk">
+
+  <div class="breadcrumb">
+    <a href="#">Kiosks</a>
+    <span class="chevron">&#8250;</span>
+    <span>Lobby Kiosk</span>
+  </div>
+
+  <div class="page-header">
+    <div class="page-header-left">
+      <div class="page-header-text">
+        <h2>Lobby Kiosk</h2>
+        <div class="subtitle" style="display:flex;align-items:center;gap:8px;margin-top:6px">
+          <span class="pill pill-neutral">Louisville HQ</span>
+          <span style="display:flex;align-items:center;gap:4px;font-size:13px"><span class="status-dot status-dot-success"></span>Online</span>
+        </div>
+      </div>
+    </div>
+    <div class="page-header-right">
+      <button class="btn btn-danger">Deactivate</button>
+    </div>
+  </div>
+
+  <div class="stat-grid stat-grid-3">
+    <div class="stat-card">
+      <div class="stat-label">Today's Check-ins</div>
+      <div class="stat-value">7</div>
+      <div class="stat-sub">+3 from yesterday</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Uptime</div>
+      <div class="stat-value">99.8%</div>
+      <div class="stat-sub">Last 30 days</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Last Heartbeat</div>
+      <div class="stat-value">2 min</div>
+      <div class="stat-sub">ago</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="col-stack">
+
+      <!-- Branding -->
+      <div class="card">
+        <div class="card-header"><h3>Branding</h3></div>
+        <div class="card-body">
+          <div style="margin-bottom:16px">
+            <div style="font-size:12px;font-weight:500;color:var(--text-tertiary);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.4px">Company Logo</div>
+            <div class="upload-area">
+              <span class="upload-icon">&#128247;</span>
+              Drop logo here or click to upload<br>
+              <span style="font-size:11px;color:var(--text-tertiary)">PNG, SVG &middot; Max 2MB</span>
+            </div>
+          </div>
+          <div>
+            <div style="font-size:12px;font-weight:500;color:var(--text-tertiary);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.4px">Background Image</div>
+            <div class="upload-area">
+              <span class="upload-icon">&#127756;</span>
+              Drop background image or click to upload<br>
+              <span style="font-size:11px;color:var(--text-tertiary)">JPG, PNG &middot; 1920x1080 recommended</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Identity Features -->
+      <div class="card">
+        <div class="card-header"><h3>Identity Features</h3></div>
+        <div class="card-body">
+          <div class="toggle-row">
+            <div>
+              <div class="toggle-label">Photo Capture</div>
+              <div class="toggle-sublabel">Take visitor photo during check-in</div>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div class="toggle-row">
+            <div>
+              <div class="toggle-label">QR Code Scanning</div>
+              <div class="toggle-sublabel">Accept pre-registration QR codes</div>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div class="toggle-row">
+            <div>
+              <div class="toggle-label">NFC Badge Reader</div>
+              <div class="toggle-sublabel">Support contactless badge tap</div>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div class="toggle-row">
+            <div>
+              <div class="toggle-label">Facial Recognition</div>
+              <div class="toggle-sublabel">Match visitor face to photo ID</div>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div class="toggle-row">
+            <div>
+              <div class="toggle-label">Driver License Scan</div>
+              <div class="toggle-sublabel">OCR scan of government-issued ID</div>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="col-stack">
+
+      <!-- Configuration -->
+      <div class="card">
+        <div class="card-header"><h3>Configuration</h3></div>
+        <div class="card-body">
+          <div class="info-row">
+            <span class="info-label">Activation Code</span>
+            <span class="info-value" style="font-family:monospace;letter-spacing:1px;color:var(--brand)">KIOSK-LOU1</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Assigned Site</span>
+            <span class="info-value">Louisville HQ</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Device ID</span>
+            <span class="info-value" style="font-family:monospace;color:var(--text-tertiary)">dvc-8f3a-21b7</span>
+          </div>
+          <div class="slider-row" style="border-top:1px solid var(--border);margin-top:4px;padding-top:16px">
+            <div class="slider-header">
+              <span class="slider-label">Screen Timeout</span>
+              <span class="slider-value">60 sec</span>
+            </div>
+            <input type="range" min="15" max="120" value="60">
+          </div>
+          <div class="slider-row">
+            <div class="slider-header">
+              <span class="slider-label">Session Timeout</span>
+              <span class="slider-value">5 min</span>
+            </div>
+            <input type="range" min="1" max="15" value="5">
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Activity -->
+      <div class="card">
+        <div class="card-header"><h3>Recent Activity</h3></div>
+        <div class="card-body table-wrap">
+          <table>
+            <thead>
+              <tr><th>Visitor</th><th>Time</th><th>Action</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><div class="table-user"><span class="avatar avatar-sm avatar-brand">MJ</span> Marcus Johnson</div></td>
+                <td>10:15 AM</td>
+                <td><span class="pill pill-success">Check-in</span></td>
+              </tr>
+              <tr>
+                <td><div class="table-user"><span class="avatar avatar-sm avatar-accent">NP</span> Nina Patel</div></td>
+                <td>10:45 AM</td>
+                <td><span class="pill pill-success">Check-in</span></td>
+              </tr>
+              <tr>
+                <td><div class="table-user"><span class="avatar avatar-sm avatar-success">AL</span> Amy Liu</div></td>
+                <td>9:30 AM</td>
+                <td><span class="pill pill-success">Check-in</span></td>
+              </tr>
+              <tr>
+                <td><div class="table-user"><span class="avatar avatar-sm avatar-warning">TG</span> Tom Garcia</div></td>
+                <td>8:55 AM</td>
+                <td><span class="pill pill-neutral">Check-out</span></td>
+              </tr>
+              <tr>
+                <td><div class="table-user"><span class="avatar avatar-sm avatar-danger">LW</span> Lisa Wang</div></td>
+                <td>8:20 AM</td>
+                <td><span class="pill pill-neutral">Check-out</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+
+
+<!-- ============================================================
+     SCREEN 4: MEMBER DETAIL
+     ============================================================ -->
+<section class="screen" id="screen-member">
+
+  <div class="breadcrumb">
+    <a href="#">Members</a>
+    <span class="chevron">&#8250;</span>
+    <span>Marcus Johnson</span>
+  </div>
+
+  <div class="page-header">
+    <div class="page-header-left">
+      <span class="avatar avatar-lg avatar-brand">MJ</span>
+      <div class="page-header-text">
+        <h2>Marcus Johnson</h2>
+        <div class="subtitle">Axis Communications</div>
+      </div>
+      <span class="pill pill-brand">Vendor</span>
+    </div>
+    <div class="page-header-right">
+      <button class="btn btn-outline">Edit</button>
+    </div>
+  </div>
+
+  <div class="sub-tabs">
+    <button class="sub-tab active" data-subtab="member-overview">Overview</button>
+    <button class="sub-tab" data-subtab="member-visits">Visits</button>
+    <button class="sub-tab" data-subtab="member-identities">Identities</button>
+    <button class="sub-tab" data-subtab="member-documents">Documents</button>
+  </div>
+
+  <!-- Overview Sub-tab -->
+  <div class="subtab-content active" id="member-overview">
+    <div class="two-col">
+      <div class="col-stack">
+
+        <!-- Contact Info -->
+        <div class="card">
+          <div class="card-header"><h3>Contact Information</h3></div>
+          <div class="card-body">
+            <div class="info-row">
+              <span class="info-label">Email</span>
+              <span class="info-value">marcus.johnson@axiscomms.com</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Phone</span>
+              <span class="info-value">(502) 555-0147</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Company</span>
+              <span class="info-value">Axis Communications</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Title</span>
+              <span class="info-value">Field Engineer</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Member Since</span>
+              <span class="info-value">Jan 15, 2025</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visit Summary -->
+        <div class="card">
+          <div class="card-header"><h3>Visit Summary</h3></div>
+          <div class="card-body">
+            <div class="info-row">
+              <span class="info-label">Total Visits</span>
+              <span class="info-value" style="font-family:var(--font-heading);font-weight:700;font-size:18px">12</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">This Month</span>
+              <span class="info-value" style="font-family:var(--font-heading);font-weight:700;font-size:18px">3</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Last Visit</span>
+              <span class="info-value">Mar 24, 2026</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Most Visited Site</span>
+              <span class="info-value">Louisville HQ</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="col-stack">
+
+        <!-- Identity Verification -->
+        <div class="card">
+          <div class="card-header"><h3>Identity Verification</h3></div>
+          <div class="card-body">
+            <div class="identity-cards">
+              <div class="identity-card">
+                <span class="id-icon">&#9993;</span>
+                <div class="id-label">Email</div>
+                <div class="id-status id-verified">&#10003; Verified</div>
+              </div>
+              <div class="identity-card">
+                <span class="id-icon">&#128241;</span>
+                <div class="id-label">Phone</div>
+                <div class="id-status id-verified">&#10003; Verified</div>
+              </div>
+              <div class="identity-card">
+                <span class="id-icon">&#128247;</span>
+                <div class="id-label">Photo ID</div>
+                <div class="id-status id-verified">&#10003; Captured</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Frequent Hosts -->
+        <div class="card">
+          <div class="card-header"><h3>Frequent Hosts</h3></div>
+          <div class="card-body table-wrap">
+            <table>
+              <thead>
+                <tr><th>Host</th><th>Visits</th><th>Site</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><div class="table-user"><span class="avatar avatar-sm avatar-brand">SC</span> Sarah Chen</div></td>
+                  <td>8</td>
+                  <td>Louisville HQ</td>
+                </tr>
+                <tr>
+                  <td><div class="table-user"><span class="avatar avatar-sm avatar-success">JH</span> James Harlan</div></td>
+                  <td>3</td>
+                  <td>Louisville HQ</td>
+                </tr>
+                <tr>
+                  <td><div class="table-user"><span class="avatar avatar-sm avatar-warning">KM</span> Kevin Moore</div></td>
+                  <td>1</td>
+                  <td>Birmingham</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Security Status -->
+        <div class="card">
+          <div class="card-header"><h3>Security Status</h3></div>
+          <div class="card-body">
+            <div class="info-row">
+              <span class="info-label">Watchlist</span>
+              <span class="pill pill-success">Clear</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Background Check</span>
+              <span class="pill pill-success">Passed</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Access Level</span>
+              <span class="pill pill-brand">Standard</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Visits Sub-tab -->
+  <div class="subtab-content" id="member-visits" style="display:none">
+    <div class="card">
+      <div class="card-header"><h3>Visit History</h3></div>
+      <div class="card-body table-wrap">
+        <table>
+          <thead>
+            <tr><th>Date</th><th>Site</th><th>Host</th><th>Duration</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Mar 26, 2026</td>
+              <td>Louisville HQ</td>
+              <td>Sarah Chen</td>
+              <td>In progress</td>
+              <td><span class="pill pill-success">Active</span></td>
+            </tr>
+            <tr>
+              <td>Mar 24, 2026</td>
+              <td>Louisville HQ</td>
+              <td>Sarah Chen</td>
+              <td>3h 45m</td>
+              <td><span class="pill pill-neutral">Completed</span></td>
+            </tr>
+            <tr>
+              <td>Mar 18, 2026</td>
+              <td>Louisville HQ</td>
+              <td>James Harlan</td>
+              <td>2h 10m</td>
+              <td><span class="pill pill-neutral">Completed</span></td>
+            </tr>
+            <tr>
+              <td>Mar 10, 2026</td>
+              <td>Birmingham</td>
+              <td>Kevin Moore</td>
+              <td>5h 20m</td>
+              <td><span class="pill pill-neutral">Completed</span></td>
+            </tr>
+            <tr>
+              <td>Feb 28, 2026</td>
+              <td>Louisville HQ</td>
+              <td>Sarah Chen</td>
+              <td>4h 05m</td>
+              <td><span class="pill pill-neutral">Completed</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Identities Sub-tab -->
+  <div class="subtab-content" id="member-identities" style="display:none">
+    <div class="two-col">
+      <div class="card">
+        <div class="card-header"><h3>Email Address</h3></div>
+        <div class="card-body">
+          <div class="info-row">
+            <span class="info-label">Address</span>
+            <span class="info-value">marcus.johnson@axiscomms.com</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Status</span>
+            <span class="pill pill-success">Verified</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Verified On</span>
+            <span class="info-value">Jan 15, 2025</span>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h3>Phone Number</h3></div>
+        <div class="card-body">
+          <div class="info-row">
+            <span class="info-label">Number</span>
+            <span class="info-value">(502) 555-0147</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Status</span>
+            <span class="pill pill-success">Verified</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Verified On</span>
+            <span class="info-value">Jan 16, 2025</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Documents Sub-tab -->
+  <div class="subtab-content" id="member-documents" style="display:none">
+    <div class="card">
+      <div class="card-header"><h3>Documents on File</h3></div>
+      <div class="card-body table-wrap">
+        <table>
+          <thead>
+            <tr><th>Document</th><th>Status</th><th>Signed / Completed</th><th>Expires</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Non-Disclosure Agreement</td>
+              <td><span class="pill pill-success">Signed</span></td>
+              <td>Mar 26, 2026</td>
+              <td>Mar 26, 2027</td>
+            </tr>
+            <tr>
+              <td>Safety Training Video</td>
+              <td><span class="pill pill-success">Completed</span></td>
+              <td>Mar 25, 2026</td>
+              <td>Apr 24, 2026</td>
+            </tr>
+            <tr>
+              <td>Photo ID Scan</td>
+              <td><span class="pill pill-success">Captured</span></td>
+              <td>Jan 15, 2025</td>
+              <td>Jan 15, 2028</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+
+<!-- ============================================================
+     SCREEN 5: PREREQUISITE DETAIL
+     ============================================================ -->
+<section class="screen" id="screen-prereq">
+
+  <div class="breadcrumb">
+    <a href="#">Prerequisites</a>
+    <span class="chevron">&#8250;</span>
+    <span>Safety Training Video</span>
+  </div>
+
+  <div class="page-header">
+    <div class="page-header-left">
+      <div class="page-header-text">
+        <h2>Safety Training Video</h2>
+        <div class="subtitle">Facility safety orientation for all vendor and contractor visitors</div>
+      </div>
+      <span class="pill pill-brand">Training</span>
+    </div>
+    <div class="page-header-right">
+      <button class="btn btn-outline">Edit</button>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:24px">
+    <div class="card-body">
+      <p style="font-size:14px;color:var(--text-secondary);line-height:1.7">
+        This safety training video covers essential facility procedures including emergency exits, restricted areas, PPE requirements, and incident reporting protocols. All vendor and contractor visitors must complete this training before being granted site access. The training must be renewed every 30 days for frequent visitors.
+      </p>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="col-stack">
+
+      <!-- Configuration -->
+      <div class="card">
+        <div class="card-header"><h3>Configuration</h3></div>
+        <div class="card-body">
+          <div class="info-row">
+            <span class="info-label">Duration</span>
+            <span class="info-value">3:45</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Visit Types</span>
+            <span class="info-value" style="display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap">
+              <span class="pill pill-brand">Vendor</span>
+              <span class="pill pill-brand">Contractor</span>
+            </span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Expiry Period</span>
+            <span class="info-value">30 days</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Format</span>
+            <span class="info-value">Video + Quiz</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Passing Score</span>
+            <span class="info-value">80%</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Created</span>
+            <span class="info-value">Nov 12, 2025</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Completion Stats -->
+      <div class="card">
+        <div class="card-header"><h3>Completion Stats</h3></div>
+        <div class="card-body">
+          <div class="progress-ring-wrap">
+            <div class="progress-ring">
+              <svg viewBox="0 0 100 100">
+                <circle class="ring-bg" cx="50" cy="50" r="40"/>
+                <circle class="ring-fill" cx="50" cy="50" r="40" data-percent="94"/>
+              </svg>
+              <div class="ring-text">94%</div>
+            </div>
+            <div>
+              <div style="font-family:var(--font-heading);font-weight:600;font-size:16px;color:var(--text-primary)">Completion Rate</div>
+              <div style="font-size:13px;color:var(--text-tertiary);margin-top:4px">142 of 151 visitors completed</div>
+              <div style="font-size:13px;color:var(--text-tertiary);margin-top:2px">9 pending or expired</div>
+            </div>
+          </div>
+          <div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--border)">
+            <div class="info-row">
+              <span class="info-label">Avg. Completion Time</span>
+              <span class="info-value">4 min 12 sec</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Avg. Quiz Score</span>
+              <span class="info-value">91%</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">First Attempt Pass</span>
+              <span class="info-value">88%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="col-stack">
+
+      <!-- Site Assignments -->
+      <div class="card">
+        <div class="card-header"><h3>Site Assignments</h3></div>
+        <div class="card-body table-wrap">
+          <table>
+            <thead>
+              <tr><th>Site</th><th>Requirement</th><th>Completions</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="font-weight:500">Louisville HQ</td>
+                <td><span class="pill pill-danger">Required</span></td>
+                <td>78</td>
+              </tr>
+              <tr>
+                <td style="font-weight:500">Birmingham Office</td>
+                <td><span class="pill pill-danger">Required</span></td>
+                <td>42</td>
+              </tr>
+              <tr>
+                <td style="font-weight:500">Tampa Office</td>
+                <td><span class="pill pill-warning">Optional</span></td>
+                <td>22</td>
+              </tr>
+              <tr>
+                <td style="font-weight:500">Miami Warehouse</td>
+                <td><span class="pill pill-danger">Required</span></td>
+                <td>31</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Recent Completions -->
+      <div class="card">
+        <div class="card-header"><h3>Recent Completions</h3></div>
+        <div class="card-body table-wrap">
+          <table>
+            <thead>
+              <tr><th>Visitor</th><th>Date</th><th>Score</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><div class="table-user"><span class="avatar avatar-sm avatar-brand">MJ</span> Marcus Johnson</div></td>
+                <td>Mar 25, 2026</td>
+                <td><span class="pill pill-success">95%</span></td>
+              </tr>
+              <tr>
+                <td><div class="table-user"><span class="avatar avatar-sm avatar-success">AL</span> Amy Liu</div></td>
+                <td>Mar 24, 2026</td>
+                <td><span class="pill pill-success">100%</span></td>
+              </tr>
+              <tr>
+                <td><div class="table-user"><span class="avatar avatar-sm avatar-accent">NP</span> Nina Patel</div></td>
+                <td>Mar 23, 2026</td>
+                <td><span class="pill pill-success">90%</span></td>
+              </tr>
+              <tr>
+                <td><div class="table-user"><span class="avatar avatar-sm avatar-warning">RK</span> Robert Kim</div></td>
+                <td>Mar 22, 2026</td>
+                <td><span class="pill pill-success">85%</span></td>
+              </tr>
+              <tr>
+                <td><div class="table-user"><span class="avatar avatar-sm avatar-danger">CL</span> Chris Lee</div></td>
+                <td>Mar 20, 2026</td>
+                <td><span class="pill pill-warning">80%</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+
+
+<!-- ============================================================
+     SCREEN 6: ROLE DETAIL
+     ============================================================ -->
+<section class="screen" id="screen-role">
+
+  <div class="breadcrumb">
+    <a href="#">Roles</a>
+    <span class="chevron">&#8250;</span>
+    <span>Admin</span>
+  </div>
+
+  <div class="page-header">
+    <div class="page-header-left">
+      <div class="page-header-text">
+        <h2>Admin</h2>
+        <div class="subtitle">Full administrative access to the VisitMe platform</div>
+      </div>
+      <span class="pill pill-brand">4 members</span>
+    </div>
+    <div class="page-header-right">
+      <button class="btn btn-outline">Edit Role</button>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="col-stack">
+
+      <!-- Permissions -->
+      <div class="card">
+        <div class="card-header"><h3>Permissions</h3></div>
+        <div class="card-body" style="padding:0">
+          <div class="perm-grid">
+
+            <div class="perm-category">Visits</div>
+            <div class="perm-row">
+              <span class="perm-label">Create</span>
+              <span class="perm-icon perm-granted">&#10003;</span>
+            </div>
+            <div class="perm-row">
+              <span class="perm-label">Read</span>
+              <span class="perm-icon perm-granted">&#10003;</span>
+            </div>
+            <div class="perm-row">
+              <span class="perm-label">Update</span>
+              <span class="perm-icon perm-granted">&#10003;</span>
+            </div>
+            <div class="perm-row">
+              <span class="perm-label">Delete</span>
+              <span class="perm-icon perm-granted">&#10003;</span>
+            </div>
+            <div class="perm-row">
+              <span class="perm-label">Approve</span>
+              <span class="perm-icon perm-granted">&#10003;</span>
+            </div>
+
+            <div class="perm-category">Visitors</div>
+            <div class="perm-row">
+              <span class="perm-label">Create</span>
+              <span class="perm-icon perm-granted">&#10003;</span>
+            </div>
+            <div class="perm-row">
+              <span class="perm-label">Read</span>
+              <span class="perm-icon perm-granted">&#10003;</span>
+            </div>
+            <div class="perm-row">
+              <span class="perm-label">Update</span>
+              <span class="perm-icon perm-granted">&#10003;</span>
+            </div>
+            <div class="perm-row">
+              <span class="perm-label">Delete</span>
+              <span class="perm-icon perm-denied">&#10005;</span>
+            </div>
+
+            <div class="perm-category">Sites</div>
+            <div class="perm-row">
+              <span class="perm-label">Create</span>
+              <span class="perm-icon perm-granted">&#10003;</span>
+            </div>
+            <div class="perm-row">
+              <span class="perm-label">Read</span>
+              <span class="perm-icon perm-granted">&#10003;</span>
+            </div>
+            <div class="perm-row">
+              <span class="perm-label">Update</span>
+              <span class="perm-icon perm-granted">&#10003;</span>
+            </div>
+            <div class="perm-row">
+              <span class="perm-label">Delete</span>
+              <span class="perm-icon perm-denied">&#10005;</span>
+            </div>
+
+            <div class="perm-category">Kiosks</div>
+            <div class="perm-row">
+              <span class="perm-label">Create</span>
+              <span class="perm-icon perm-granted">&#10003;</span>
+            </div>
+            <div class="perm-row">
+              <span class="perm-label">Read</span>
+              <span class="perm-icon perm-granted">&#10003;</span>
+            </div>
+            <div class="perm-row">
+              <span class="perm-label">Update</span>
+              <span class="perm-icon perm-granted">&#10003;</span>
+            </div>
+            <div class="perm-row">
+              <span class="perm-label">Delete</span>
+              <span class="perm-icon perm-denied">&#10005;</span>
+            </div>
+
+            <div class="perm-category">Users</div>
+            <div class="perm-row">
+              <span class="perm-label">Invite</span>
+              <span class="perm-icon perm-granted">&#10003;</span>
+            </div>
+            <div class="perm-row">
+              <span class="perm-label">Manage Roles</span>
+              <span class="perm-icon perm-granted">&#10003;</span>
+            </div>
+            <div class="perm-row">
+              <span class="perm-label">Remove</span>
+              <span class="perm-icon perm-denied">&#10005;</span>
+            </div>
+
+            <div class="perm-category">Settings</div>
+            <div class="perm-row">
+              <span class="perm-label">View</span>
+              <span class="perm-icon perm-granted">&#10003;</span>
+            </div>
+            <div class="perm-row" style="border-bottom:none">
+              <span class="perm-label">Edit</span>
+              <span class="perm-icon perm-granted">&#10003;</span>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="col-stack">
+
+      <!-- Role Info -->
+      <div class="card">
+        <div class="card-header"><h3>Role Information</h3></div>
+        <div class="card-body">
+          <div class="info-row">
+            <span class="info-label">Role Name</span>
+            <span class="info-value">Admin</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Description</span>
+            <span class="info-value" style="max-width:220px;text-align:right">Full platform access for organizational administrators</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Created</span>
+            <span class="info-value">Oct 1, 2025</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Last Modified</span>
+            <span class="info-value">Feb 14, 2026</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">System Role</span>
+            <span class="pill pill-warning">Protected</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Members -->
+      <div class="card">
+        <div class="card-header">
+          <h3>Members with This Role</h3>
+          <button class="btn btn-sm btn-outline">+ Assign</button>
+        </div>
+        <div class="card-body table-wrap">
+          <table>
+            <thead>
+              <tr><th>Member</th><th>Email</th><th></th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><div class="table-user"><span class="avatar avatar-sm avatar-brand">SC</span> Sarah Chen</div></td>
+                <td>sarah.chen@visitme.io</td>
+                <td><a class="text-link text-danger" href="#">Remove</a></td>
+              </tr>
+              <tr>
+                <td><div class="table-user"><span class="avatar avatar-sm avatar-success">JH</span> James Harlan</div></td>
+                <td>james.harlan@visitme.io</td>
+                <td><a class="text-link text-danger" href="#">Remove</a></td>
+              </tr>
+              <tr>
+                <td><div class="table-user"><span class="avatar avatar-sm avatar-warning">MT</span> Maria Torres</div></td>
+                <td>maria.torres@visitme.io</td>
+                <td><a class="text-link text-danger" href="#">Remove</a></td>
+              </tr>
+              <tr>
+                <td><div class="table-user"><span class="avatar avatar-sm avatar-accent">KW</span> Kevin Wu</div></td>
+                <td>kevin.wu@visitme.io</td>
+                <td><a class="text-link text-danger" href="#">Remove</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+
+
+<!-- ============================================================
+     SCREEN 7: APPROVALS
+     ============================================================ -->
+<section class="screen" id="screen-approvals">
+
+  <div class="breadcrumb">
+    <a href="#">Dashboard</a>
+    <span class="chevron">&#8250;</span>
+    <span>Approvals</span>
+  </div>
+
+  <div class="page-header">
+    <div class="page-header-text">
+      <h2>Approvals</h2>
+      <div class="subtitle">Review and approve pending requests</div>
+    </div>
+  </div>
+
+  <div class="sub-tabs" style="margin-bottom:24px">
+    <button class="sub-tab active">All (6)</button>
+    <button class="sub-tab">Documents (3)</button>
+    <button class="sub-tab">Visits (2)</button>
+    <button class="sub-tab">Access (1)</button>
+  </div>
+
+  <!-- Approval Card 1 — Urgent -->
+  <div class="approval-card urgent">
+    <div class="approval-icon approval-icon-doc">&#128196;</div>
+    <div class="approval-body">
+      <h4>NDA Revision — Axis Communications</h4>
+      <div style="font-size:13px;color:var(--text-secondary);margin-top:2px">Updated non-disclosure agreement requires legal review before visitor signing</div>
+      <div class="approval-meta">
+        <span>Submitted by <strong>Sarah Chen</strong></span>
+        <span>Mar 25, 2026</span>
+        <span>Louisville HQ</span>
+        <span class="pill pill-danger" style="font-size:11px;padding:2px 8px">Urgent</span>
+      </div>
+    </div>
+    <div class="approval-actions">
+      <button class="btn btn-sm btn-success">Approve</button>
+      <button class="btn btn-sm btn-danger">Reject</button>
+    </div>
+  </div>
+
+  <!-- Approval Card 2 -->
+  <div class="approval-card">
+    <div class="approval-icon approval-icon-visit">&#128100;</div>
+    <div class="approval-body">
+      <h4>After-Hours Visit — Robert Kim</h4>
+      <div style="font-size:13px;color:var(--text-secondary);margin-top:2px">Vendor requesting access to server room outside standard business hours (7 PM - 10 PM)</div>
+      <div class="approval-meta">
+        <span>Submitted by <strong>Rachel Park</strong></span>
+        <span>Mar 25, 2026</span>
+        <span>Louisville HQ</span>
+      </div>
+    </div>
+    <div class="approval-actions">
+      <button class="btn btn-sm btn-success">Approve</button>
+      <button class="btn btn-sm btn-danger">Reject</button>
+    </div>
+  </div>
+
+  <!-- Approval Card 3 -->
+  <div class="approval-card">
+    <div class="approval-icon approval-icon-doc">&#128196;</div>
+    <div class="approval-body">
+      <h4>Insurance Certificate — Delta Electric</h4>
+      <div style="font-size:13px;color:var(--text-secondary);margin-top:2px">Contractor submitted updated certificate of insurance for verification</div>
+      <div class="approval-meta">
+        <span>Submitted by <strong>David Wilson</strong></span>
+        <span>Mar 24, 2026</span>
+        <span>Birmingham Office</span>
+      </div>
+    </div>
+    <div class="approval-actions">
+      <button class="btn btn-sm btn-success">Approve</button>
+      <button class="btn btn-sm btn-danger">Reject</button>
+    </div>
+  </div>
+
+  <!-- Approval Card 4 — Urgent -->
+  <div class="approval-card urgent">
+    <div class="approval-icon approval-icon-access">&#128273;</div>
+    <div class="approval-body">
+      <h4>Restricted Area Access — Nina Patel</h4>
+      <div style="font-size:13px;color:var(--text-secondary);margin-top:2px">Visitor requesting one-time access to data center for equipment audit</div>
+      <div class="approval-meta">
+        <span>Submitted by <strong>Maria Torres</strong></span>
+        <span>Mar 26, 2026</span>
+        <span>Louisville HQ</span>
+        <span class="pill pill-danger" style="font-size:11px;padding:2px 8px">Urgent</span>
+      </div>
+    </div>
+    <div class="approval-actions">
+      <button class="btn btn-sm btn-success">Approve</button>
+      <button class="btn btn-sm btn-danger">Reject</button>
+    </div>
+  </div>
+
+  <!-- Approval Card 5 -->
+  <div class="approval-card">
+    <div class="approval-icon approval-icon-visit">&#128100;</div>
+    <div class="approval-body">
+      <h4>Group Visit — Milestone Systems (8 visitors)</h4>
+      <div style="font-size:13px;color:var(--text-secondary);margin-top:2px">Team visit for quarterly product review exceeds standard group size limit</div>
+      <div class="approval-meta">
+        <span>Submitted by <strong>James Harlan</strong></span>
+        <span>Mar 24, 2026</span>
+        <span>Louisville HQ</span>
+      </div>
+    </div>
+    <div class="approval-actions">
+      <button class="btn btn-sm btn-success">Approve</button>
+      <button class="btn btn-sm btn-danger">Reject</button>
+    </div>
+  </div>
+
+  <!-- Approval Card 6 -->
+  <div class="approval-card">
+    <div class="approval-icon approval-icon-doc">&#128196;</div>
+    <div class="approval-body">
+      <h4>Updated Safety Training — Tampa Office</h4>
+      <div style="font-size:13px;color:var(--text-secondary);margin-top:2px">New safety training video uploaded, requires review before activation</div>
+      <div class="approval-meta">
+        <span>Submitted by <strong>Kevin Wu</strong></span>
+        <span>Mar 23, 2026</span>
+        <span>Tampa Office</span>
+      </div>
+    </div>
+    <div class="approval-actions">
+      <button class="btn btn-sm btn-success">Approve</button>
+      <button class="btn btn-sm btn-danger">Reject</button>
+    </div>
+  </div>
+
+</section>
+
+
+<!-- ============================================================
+     SCREEN 8: REPORTS
+     ============================================================ -->
+<section class="screen" id="screen-reports">
+
+  <div class="breadcrumb">
+    <a href="#">Dashboard</a>
+    <span class="chevron">&#8250;</span>
+    <span>Reports</span>
+  </div>
+
+  <div class="page-header">
+    <div class="page-header-text">
+      <h2>Reports</h2>
+      <div class="subtitle">Visit analytics and site performance</div>
+    </div>
+    <div class="page-header-right">
+      <button class="btn btn-outline">&#8681; Export CSV</button>
+    </div>
+  </div>
+
+  <div class="date-pills">
+    <button class="sub-tab">Today</button>
+    <button class="sub-tab active">This Week</button>
+    <button class="sub-tab">This Month</button>
+    <button class="sub-tab">This Quarter</button>
+    <button class="sub-tab">Custom Range</button>
+  </div>
+
+  <div class="stat-grid stat-grid-4">
+    <div class="stat-card">
+      <div class="stat-label">Total Visits</div>
+      <div class="stat-value">247</div>
+      <div class="stat-sub" style="color:var(--success)">+12% vs last week</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Avg Duration</div>
+      <div class="stat-value">2h 34m</div>
+      <div class="stat-sub">Across all sites</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Busiest Site</div>
+      <div class="stat-value" style="font-size:20px">Louisville HQ</div>
+      <div class="stat-sub">142 visits this week</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Peak Hour</div>
+      <div class="stat-value" style="font-size:20px">10-11 AM</div>
+      <div class="stat-sub">Avg 18 check-ins</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="col-stack">
+
+      <!-- Bar Chart -->
+      <div class="card">
+        <div class="card-header"><h3>Visits by Day</h3></div>
+        <div class="card-body">
+          <div class="bar-chart" id="barChart">
+            <div class="bar-col">
+              <div class="bar-value">42</div>
+              <div class="bar" style="height:82%"></div>
+              <div class="bar-label">Mon</div>
+            </div>
+            <div class="bar-col">
+              <div class="bar-value">38</div>
+              <div class="bar" style="height:74%"></div>
+              <div class="bar-label">Tue</div>
+            </div>
+            <div class="bar-col">
+              <div class="bar-value">45</div>
+              <div class="bar" style="height:88%"></div>
+              <div class="bar-label">Wed</div>
+            </div>
+            <div class="bar-col">
+              <div class="bar-value">51</div>
+              <div class="bar" style="height:100%"></div>
+              <div class="bar-label">Thu</div>
+            </div>
+            <div class="bar-col">
+              <div class="bar-value">35</div>
+              <div class="bar" style="height:68%"></div>
+              <div class="bar-label">Fri</div>
+            </div>
+            <div class="bar-col">
+              <div class="bar-value">8</div>
+              <div class="bar" style="height:15%"></div>
+              <div class="bar-label">Sat</div>
+            </div>
+            <div class="bar-col">
+              <div class="bar-value">3</div>
+              <div class="bar" style="height:6%"></div>
+              <div class="bar-label">Sun</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visits by Site -->
+      <div class="card">
+        <div class="card-header"><h3>Visits by Site</h3></div>
+        <div class="card-body table-wrap">
+          <table>
+            <thead>
+              <tr><th>Site</th><th>Visits</th><th>Avg Duration</th><th>Trend</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="font-weight:500">Louisville HQ</td>
+                <td>142</td>
+                <td>2h 45m</td>
+                <td style="color:var(--success);font-weight:500">+8%</td>
+              </tr>
+              <tr>
+                <td style="font-weight:500">Birmingham Office</td>
+                <td>58</td>
+                <td>2h 10m</td>
+                <td style="color:var(--success);font-weight:500">+15%</td>
+              </tr>
+              <tr>
+                <td style="font-weight:500">Tampa Office</td>
+                <td>31</td>
+                <td>3h 05m</td>
+                <td style="color:var(--danger);font-weight:500">-3%</td>
+              </tr>
+              <tr>
+                <td style="font-weight:500">Miami Warehouse</td>
+                <td>16</td>
+                <td>1h 50m</td>
+                <td style="color:var(--success);font-weight:500">+22%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="col-stack">
+
+      <!-- Top Visitors -->
+      <div class="card">
+        <div class="card-header"><h3>Top Visitors</h3></div>
+        <div class="card-body table-wrap">
+          <table>
+            <thead>
+              <tr><th>Visitor</th><th>Company</th><th>Visits</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><div class="table-user"><span class="avatar avatar-sm avatar-brand">MJ</span> Marcus Johnson</div></td>
+                <td>Axis Communications</td>
+                <td><strong>12</strong></td>
+              </tr>
+              <tr>
+                <td><div class="table-user"><span class="avatar avatar-sm avatar-success">AL</span> Amy Liu</div></td>
+                <td>Milestone Systems</td>
+                <td><strong>9</strong></td>
+              </tr>
+              <tr>
+                <td><div class="table-user"><span class="avatar avatar-sm avatar-warning">RK</span> Robert Kim</div></td>
+                <td>Delta Electric</td>
+                <td><strong>7</strong></td>
+              </tr>
+              <tr>
+                <td><div class="table-user"><span class="avatar avatar-sm avatar-accent">NP</span> Nina Patel</div></td>
+                <td>SecureNet Consulting</td>
+                <td><strong>6</strong></td>
+              </tr>
+              <tr>
+                <td><div class="table-user"><span class="avatar avatar-sm avatar-danger">TG</span> Tom Garcia</div></td>
+                <td>Comcast Business</td>
+                <td><strong>5</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Visit Types Breakdown -->
+      <div class="card">
+        <div class="card-header"><h3>Visit Types</h3></div>
+        <div class="card-body">
+          <div class="info-row">
+            <span class="info-label">Vendor</span>
+            <div style="display:flex;align-items:center;gap:10px">
+              <div style="width:120px;height:8px;border-radius:100px;background:var(--bar-bg);overflow:hidden">
+                <div style="width:45%;height:100%;background:var(--brand);border-radius:100px;transition:width 0.6s ease"></div>
+              </div>
+              <span class="info-value">112 (45%)</span>
+            </div>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Contractor</span>
+            <div style="display:flex;align-items:center;gap:10px">
+              <div style="width:120px;height:8px;border-radius:100px;background:var(--bar-bg);overflow:hidden">
+                <div style="width:28%;height:100%;background:var(--success);border-radius:100px;transition:width 0.6s ease"></div>
+              </div>
+              <span class="info-value">69 (28%)</span>
+            </div>
+          </div>
+          <div class="info-row">
+            <span class="info-label">General</span>
+            <div style="display:flex;align-items:center;gap:10px">
+              <div style="width:120px;height:8px;border-radius:100px;background:var(--bar-bg);overflow:hidden">
+                <div style="width:18%;height:100%;background:var(--warning);border-radius:100px;transition:width 0.6s ease"></div>
+              </div>
+              <span class="info-value">44 (18%)</span>
+            </div>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Interview</span>
+            <div style="display:flex;align-items:center;gap:10px">
+              <div style="width:120px;height:8px;border-radius:100px;background:var(--bar-bg);overflow:hidden">
+                <div style="width:9%;height:100%;background:var(--danger);border-radius:100px;transition:width 0.6s ease"></div>
+              </div>
+              <span class="info-value">22 (9%)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Prerequisite Compliance -->
+      <div class="card">
+        <div class="card-header"><h3>Prerequisite Compliance</h3></div>
+        <div class="card-body">
+          <div class="info-row">
+            <span class="info-label">NDA Completion</span>
+            <div style="display:flex;align-items:center;gap:10px">
+              <div style="width:120px;height:8px;border-radius:100px;background:var(--bar-bg);overflow:hidden">
+                <div style="width:98%;height:100%;background:var(--success);border-radius:100px;transition:width 0.6s ease"></div>
+              </div>
+              <span class="info-value">98%</span>
+            </div>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Safety Training</span>
+            <div style="display:flex;align-items:center;gap:10px">
+              <div style="width:120px;height:8px;border-radius:100px;background:var(--bar-bg);overflow:hidden">
+                <div style="width:94%;height:100%;background:var(--success);border-radius:100px;transition:width 0.6s ease"></div>
+              </div>
+              <span class="info-value">94%</span>
+            </div>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Photo ID</span>
+            <div style="display:flex;align-items:center;gap:10px">
+              <div style="width:120px;height:8px;border-radius:100px;background:var(--bar-bg);overflow:hidden">
+                <div style="width:100%;height:100%;background:var(--success);border-radius:100px;transition:width 0.6s ease"></div>
+              </div>
+              <span class="info-value">100%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+
+
+</main>
+
+<!-- ============================================================
+     JAVASCRIPT
+     ============================================================ -->
+<script>
+(function() {
+  'use strict';
+
+  /* ---- Theme Toggle ---- */
+  function toggleTheme() {
+    document.documentElement.classList.toggle('dark');
+    localStorage.setItem('visitme-theme',
+      document.documentElement.classList.contains('dark') ? 'dark' : 'light'
+    );
+    // Re-trigger progress ring animation on theme change
+    setTimeout(animateProgressRings, 50);
+  }
+  window.toggleTheme = toggleTheme;
+
+  // Restore saved theme
+  if (localStorage.getItem('visitme-theme') === 'dark') {
+    document.documentElement.classList.add('dark');
+  }
+
+  /* ---- Tab Navigation ---- */
+  var tabBtns = document.querySelectorAll('.tab-btn');
+  var screens = document.querySelectorAll('.screen');
+
+  tabBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var target = this.getAttribute('data-screen');
+
+      tabBtns.forEach(function(b) { b.classList.remove('active'); });
+      this.classList.add('active');
+
+      screens.forEach(function(s) { s.classList.remove('active'); });
+      document.getElementById('screen-' + target).classList.add('active');
+
+      // Re-trigger bar animations when switching to reports
+      if (target === 'reports') {
+        reanimBars();
+      }
+
+      // Animate progress rings when switching to prereq
+      if (target === 'prereq') {
+        setTimeout(animateProgressRings, 50);
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  /* ---- Member Sub-Tabs ---- */
+  var memberScreen = document.getElementById('screen-member');
+  if (memberScreen) {
+    var subTabs = memberScreen.querySelectorAll('.sub-tab');
+    var subContents = memberScreen.querySelectorAll('.subtab-content');
+
+    subTabs.forEach(function(tab) {
+      tab.addEventListener('click', function() {
+        var target = this.getAttribute('data-subtab');
+        if (!target) return;
+
+        subTabs.forEach(function(t) { t.classList.remove('active'); });
+        this.classList.add('active');
+
+        subContents.forEach(function(c) {
+          c.style.display = 'none';
+          c.classList.remove('active');
+        });
+        var el = document.getElementById(target);
+        if (el) {
+          el.style.display = 'block';
+          el.classList.add('active');
+        }
+      });
+    });
+  }
+
+  /* ---- Reanimate Bar Chart ---- */
+  function reanimBars() {
+    var bars = document.querySelectorAll('#barChart .bar');
+    bars.forEach(function(bar) {
+      bar.style.animation = 'none';
+      bar.offsetHeight; // trigger reflow
+      bar.style.animation = '';
+    });
+  }
+
+  /* ---- Progress Ring Animation ---- */
+  function animateProgressRings() {
+    var fills = document.querySelectorAll('.ring-fill');
+    fills.forEach(function(ring) {
+      var pct = parseInt(ring.getAttribute('data-percent'), 10) || 0;
+      var circumference = 2 * Math.PI * 40; // r=40
+      var offset = circumference - (pct / 100) * circumference;
+      ring.style.strokeDasharray = circumference;
+      ring.style.strokeDashoffset = circumference;
+      // Force reflow, then animate
+      ring.getBoundingClientRect();
+      setTimeout(function() {
+        ring.style.strokeDashoffset = offset;
+      }, 50);
+    });
+  }
+
+  // Initial animation on load
+  setTimeout(animateProgressRings, 300);
+
+})();
+</script>
+</body>
+</html>

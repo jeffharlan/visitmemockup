@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VisitMe — Redesign Mockups</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #09090B;
+    color: #F9FAFB;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .container {
+    max-width: 960px;
+    width: 100%;
+    padding: 48px 24px;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+  .logo svg { width: 40px; height: 40px; }
+  .logo h1 { font-size: 30px; font-weight: 700; }
+  .subtitle {
+    color: #A1A1AA;
+    font-size: 16px;
+    margin-bottom: 48px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    background: #18181B;
+    border: 1px solid #27272A;
+    border-radius: 12px;
+    padding: 32px;
+    text-decoration: none;
+    color: inherit;
+    transition: all 150ms ease;
+    display: block;
+  }
+  .card:hover {
+    border-color: #3B82F6;
+    box-shadow: 0 0 20px rgba(59,130,246,0.15);
+    transform: translateY(-2px);
+  }
+  .card-icon {
+    width: 48px;
+    height: 48px;
+    background: #27272A;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+    font-size: 24px;
+  }
+  .card h2 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .card p {
+    color: #A1A1AA;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .card .screens {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid #27272A;
+    font-size: 12px;
+    color: #71717A;
+  }
+  .card .screens span {
+    display: inline-block;
+    background: #27272A;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin: 2px 4px 2px 0;
+  }
+  .footer {
+    margin-top: 48px;
+    text-align: center;
+    color: #52525B;
+    font-size: 12px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="logo">
+    <svg viewBox="0 0 40 40" fill="none"><path d="M20 4L6 12v16l14 8 14-8V12L20 4z" fill="#2563EB" opacity="0.2"/><path d="M20 4L6 12v16l14 8 14-8V12L20 4z" stroke="#3B82F6" stroke-width="2" fill="none"/><path d="M20 14a3 3 0 100 6 3 3 0 000-6zm-5 10c0-2.8 2.2-5 5-5s5 2.2 5 5" stroke="#3B82F6" stroke-width="2" stroke-linecap="round"/></svg>
+    <h1>VisitMe</h1>
+  </div>
+  <p class="subtitle">Complete Visual Redesign — Interactive Mockups</p>
+
+  <div class="grid">
+    <a href="dashboard.html" class="card">
+      <div class="card-icon">📊</div>
+      <h2>Admin Dashboard</h2>
+      <p>The main authenticated admin experience — sidebar navigation, overview stats, and all management screens.</p>
+      <div class="screens">
+        <span>Overview</span><span>Sites</span><span>Employees</span><span>Visitors</span><span>Visits</span><span>Kiosks</span><span>Settings</span><span>Prerequisites</span><span>Roles</span><span>Users</span><span>Approvals</span><span>Reports</span><span>Support</span>
+      </div>
+    </a>
+
+    <a href="details.html" class="card">
+      <div class="card-icon">🔍</div>
+      <h2>Detail Screens</h2>
+      <p>Deep-dive views for individual records — site dashboards, visit timelines, member profiles, and permission grids.</p>
+      <div class="screens">
+        <span>Site Detail</span><span>Visit Detail</span><span>Kiosk Detail</span><span>Member Detail</span><span>Prereq Detail</span><span>Role Permissions</span><span>Approvals</span><span>Reports</span>
+      </div>
+    </a>
+
+    <a href="kiosk.html" class="card">
+      <div class="card-icon">🖥️</div>
+      <h2>Kiosk Experience</h2>
+      <p>Touch-first dark-themed kiosk interface — activation, visitor check-in flows, and pre-registration scanning.</p>
+      <div class="screens">
+        <span>Activation</span><span>Landing</span><span>Walk-Up Flow (5 steps)</span><span>Returning Visitor</span><span>Pre-Registration</span>
+      </div>
+    </a>
+
+    <a href="public.html" class="card">
+      <div class="card-icon">📱</div>
+      <h2>Public & Visitor Flows</h2>
+      <p>Mobile-first screens visitors access via email links — pre-registration, document signing, host approvals, and personal dashboard.</p>
+      <div class="screens">
+        <span>Email Landing</span><span>Prerequisites</span><span>NDA Signing</span><span>Doc Upload</span><span>Host Decision</span><span>Document Consent</span><span>Touchless Check-in</span><span>My Dashboard</span><span>Invitation</span><span>Onboarding</span>
+      </div>
+    </a>
+  </div>
+
+  <p class="footer">VisitMe Redesign Mockups — March 2026 — Open any file with Live Server to preview</p>
+</div>
+</body>
+</html>

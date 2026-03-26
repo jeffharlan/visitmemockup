@@ -1,0 +1,3284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VisitMe — Admin Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Urbanist:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ========================================
+   CSS CUSTOM PROPERTIES — LIGHT MODE
+   ======================================== */
+:root {
+  /* Light mode colors */
+  --bg: #F6F7F9;
+  --surface: #FFFFFF;
+  --surface-raised: #FFFFFF;
+  --border: #E8ECF0;
+  --border-subtle: #F0F1F3;
+  --text-primary: #000B27;
+  --text-secondary: #333A4A;
+  --text-tertiary: #8A90A0;
+  --brand: #0865C7;
+  --brand-hover: #064FA0;
+  --brand-subtle: #EDF4FC;
+  --accent: #AFC2E7;
+  --accent-dark: #8BA8D4;
+  --success: #059669;
+  --success-bg: #ECFDF5;
+  --warning: #D97706;
+  --warning-bg: #FFFBEB;
+  --danger: #DC2626;
+  --danger-bg: #FEF2F2;
+  --shadow-sm: 0 1px 3px rgba(0,11,39,0.06);
+  --shadow-md: 0 4px 12px rgba(0,11,39,0.08);
+  --shadow-lg: 0 12px 24px rgba(0,11,39,0.12);
+  --sidebar-bg: var(--surface);
+  --sidebar-hover: var(--bg);
+  --table-header-bg: #F8F9FB;
+  --table-hover: #F6F7F9;
+  --input-bg: var(--bg);
+  --badge-gray-bg: #F0F1F3;
+  --badge-gray-text: #333A4A;
+}
+
+/* ========================================
+   DARK MODE
+   ======================================== */
+html.dark {
+  --bg: #000B27;
+  --surface: #0A1A3A;
+  --surface-raised: #122448;
+  --border: #1E3A5F;
+  --border-subtle: #162D50;
+  --text-primary: #F6F7F9;
+  --text-secondary: #AFC2E7;
+  --text-tertiary: #6B82A8;
+  --brand: #AFC2E7;
+  --brand-hover: #C5D8F0;
+  --brand-subtle: rgba(175,194,231,0.1);
+  --accent: #0865C7;
+  --accent-dark: #8BA8D4;
+  --success: #10B981;
+  --success-bg: rgba(16,185,129,0.12);
+  --warning: #F59E0B;
+  --warning-bg: rgba(245,158,11,0.12);
+  --danger: #EF4444;
+  --danger-bg: rgba(239,68,68,0.12);
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.4);
+  --shadow-lg: 0 12px 24px rgba(0,0,0,0.5);
+  --sidebar-bg: #0A1A3A;
+  --sidebar-hover: #122448;
+  --table-header-bg: #0F2240;
+  --table-hover: #122448;
+  --input-bg: #0F2240;
+  --badge-gray-bg: #1E3A5F;
+  --badge-gray-text: #AFC2E7;
+}
+
+/* ========================================
+   RESET & BASE
+   ======================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--text-primary);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: 'Urbanist', sans-serif;
+}
+
+a {
+  color: var(--brand);
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+a:hover {
+  color: var(--brand-hover);
+}
+
+button {
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+  border: none;
+  background: none;
+  font-size: inherit;
+  color: inherit;
+}
+
+input, select, textarea {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  color: var(--text-primary);
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  outline: none;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px var(--brand-subtle);
+}
+
+::placeholder {
+  color: var(--text-tertiary);
+}
+
+/* ========================================
+   LAYOUT
+   ======================================== */
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ========================================
+   SIDEBAR
+   ======================================== */
+.sidebar {
+  width: 260px;
+  min-width: 260px;
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 100;
+  transition: width 250ms ease, min-width 250ms ease;
+  overflow: hidden;
+}
+
+.sidebar.collapsed {
+  width: 68px;
+  min-width: 68px;
+}
+
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 20px 16px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.sidebar-logo .logo-icon {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  background: var(--brand);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+html.dark .sidebar-logo .logo-icon {
+  background: var(--accent);
+  color: #000B27;
+}
+
+.sidebar-logo .logo-text {
+  font-family: 'Urbanist', sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--text-primary);
+  opacity: 1;
+  transition: opacity 200ms ease;
+}
+
+.sidebar.collapsed .logo-text {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sidebar-nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 8px;
+}
+
+.nav-section {
+  margin-bottom: 8px;
+}
+
+.nav-section-title {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  padding: 8px 12px 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  opacity: 1;
+  transition: opacity 200ms ease;
+}
+
+.sidebar.collapsed .nav-section-title {
+  opacity: 0;
+  height: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 150ms ease;
+  white-space: nowrap;
+  position: relative;
+  border-left: 3px solid transparent;
+  margin: 2px 0;
+}
+
+.nav-item:hover {
+  background: var(--sidebar-hover);
+  color: var(--text-primary);
+}
+
+.nav-item.active {
+  background: var(--brand-subtle);
+  color: var(--brand);
+  border-left-color: var(--brand);
+  font-weight: 600;
+}
+
+html.dark .nav-item:hover {
+  background: var(--sidebar-hover);
+  box-shadow: inset 0 0 20px rgba(175,194,231,0.03);
+}
+
+html.dark .nav-item.active {
+  background: rgba(175,194,231,0.08);
+  color: var(--brand);
+  border-left-color: var(--brand);
+}
+
+.nav-item .nav-icon {
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-item .nav-icon svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nav-item .nav-label {
+  opacity: 1;
+  transition: opacity 200ms ease;
+}
+
+.sidebar.collapsed .nav-item .nav-label {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sidebar.collapsed .nav-item {
+  justify-content: center;
+  padding: 10px;
+  border-left-width: 0;
+}
+
+.sidebar.collapsed .nav-item.active {
+  border-left-width: 0;
+  border-radius: 8px;
+}
+
+.nav-item .nav-badge {
+  margin-left: auto;
+  background: var(--danger);
+  color: white;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 100px;
+  line-height: 1.4;
+}
+
+.sidebar.collapsed .nav-item .nav-badge {
+  display: none;
+}
+
+/* Sidebar Footer */
+.sidebar-footer {
+  border-top: 1px solid var(--border);
+  padding: 12px;
+}
+
+.sidebar-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  border-radius: 8px;
+  transition: background 150ms ease;
+}
+
+.sidebar-user:hover {
+  background: var(--sidebar-hover);
+}
+
+.sidebar-user .user-avatar {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  border-radius: 50%;
+  background: var(--brand-subtle);
+  color: var(--brand);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Urbanist', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.sidebar-user .user-info {
+  flex: 1;
+  min-width: 0;
+  opacity: 1;
+  transition: opacity 200ms ease;
+}
+
+.sidebar.collapsed .sidebar-user .user-info {
+  opacity: 0;
+  pointer-events: none;
+  width: 0;
+}
+
+.sidebar-user .user-name {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sidebar-user .user-role {
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+
+.sidebar-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 8px 0;
+  justify-content: space-between;
+}
+
+.sidebar.collapsed .sidebar-actions {
+  flex-direction: column;
+  align-items: center;
+}
+
+.sidebar-action-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-tertiary);
+  transition: all 150ms ease;
+}
+
+.sidebar-action-btn:hover {
+  background: var(--sidebar-hover);
+  color: var(--text-primary);
+}
+
+.sidebar-action-btn svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ========================================
+   MAIN CONTENT
+   ======================================== */
+.main-content {
+  flex: 1;
+  margin-left: 260px;
+  transition: margin-left 250ms ease;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar.collapsed ~ .main-content {
+  margin-left: 68px;
+}
+
+/* ========================================
+   TOP BAR
+   ======================================== */
+.topbar {
+  height: 60px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  gap: 16px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.topbar-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  min-width: 0;
+}
+
+.topbar-breadcrumb a {
+  color: var(--text-tertiary);
+  white-space: nowrap;
+}
+
+.topbar-breadcrumb a:hover {
+  color: var(--brand);
+}
+
+.topbar-breadcrumb .breadcrumb-sep {
+  color: var(--text-tertiary);
+  font-size: 11px;
+}
+
+.topbar-breadcrumb .breadcrumb-current {
+  color: var(--text-primary);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.topbar-search {
+  flex: 1;
+  max-width: 400px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.topbar-search input {
+  width: 100%;
+  padding: 8px 16px 8px 36px;
+  border-radius: 100px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.topbar-search .search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-tertiary);
+  width: 16px;
+  height: 16px;
+}
+
+.topbar-search .search-icon svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.topbar-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 100px;
+  border: 1px solid var(--border);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: var(--surface);
+  cursor: pointer;
+  transition: all 150ms ease;
+  white-space: nowrap;
+}
+
+.topbar-pill:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+
+.topbar-pill svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+}
+
+.notif-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: background 150ms ease;
+}
+
+.notif-btn:hover {
+  background: var(--bg);
+}
+
+.notif-btn svg {
+  width: 18px;
+  height: 18px;
+  stroke: var(--text-secondary);
+  fill: none;
+  stroke-width: 1.8;
+}
+
+.notif-badge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 16px;
+  height: 16px;
+  background: var(--danger);
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--surface);
+}
+
+.topbar-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--brand-subtle);
+  color: var(--brand);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Urbanist', sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+/* ========================================
+   PAGE CONTENT
+   ======================================== */
+.page-content {
+  flex: 1;
+  padding: 24px;
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* All page sections */
+.page-section {
+  display: none;
+}
+
+.page-section.active {
+  display: block;
+}
+
+/* ========================================
+   COMMON COMPONENTS
+   ======================================== */
+/* Page Header */
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.page-title {
+  font-family: 'Urbanist', sans-serif;
+  font-weight: 600;
+  font-size: 20px;
+  color: var(--text-primary);
+}
+
+.page-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 20px;
+  border-radius: 100px;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 150ms ease;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: var(--brand);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: var(--brand-hover);
+  box-shadow: var(--shadow-sm);
+}
+
+html.dark .btn-primary {
+  background: var(--brand);
+  color: #000B27;
+}
+
+html.dark .btn-primary:hover {
+  background: var(--brand-hover);
+  color: #000B27;
+}
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+}
+
+.btn-secondary:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+
+.btn-success {
+  background: var(--success);
+  color: white;
+}
+
+.btn-success:hover {
+  opacity: 0.9;
+}
+
+.btn-danger-outline {
+  background: transparent;
+  color: var(--danger);
+  border: 1px solid var(--danger);
+}
+
+.btn-danger-outline:hover {
+  background: var(--danger-bg);
+}
+
+.btn-sm {
+  padding: 5px 14px;
+  font-size: 12px;
+}
+
+.btn svg {
+  width: 15px;
+  height: 15px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+}
+
+/* Search Input */
+.search-input {
+  position: relative;
+}
+
+.search-input input {
+  padding: 8px 12px 8px 34px;
+  border-radius: 100px;
+  width: 220px;
+  font-size: 13px;
+}
+
+.search-input .search-icon {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-tertiary);
+}
+
+.search-input .search-icon svg {
+  width: 15px;
+  height: 15px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+}
+
+/* Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 10px;
+  border-radius: 100px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.badge-brand {
+  background: var(--brand-subtle);
+  color: var(--brand);
+}
+
+.badge-success {
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.badge-warning {
+  background: var(--warning-bg);
+  color: var(--warning);
+}
+
+.badge-danger {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.badge-gray {
+  background: var(--badge-gray-bg);
+  color: var(--badge-gray-text);
+}
+
+.badge-accent {
+  background: rgba(175,194,231,0.2);
+  color: var(--accent-dark);
+}
+
+html.dark .badge-accent {
+  background: rgba(175,194,231,0.12);
+  color: var(--brand);
+}
+
+/* Status dot */
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.status-dot.green { background: var(--success); }
+.status-dot.blue { background: var(--brand); }
+.status-dot.amber { background: var(--warning); }
+.status-dot.red { background: var(--danger); }
+.status-dot.gray { background: var(--text-tertiary); }
+
+/* Cards */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 150ms ease, transform 150ms ease;
+}
+
+.card-hover:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+/* Tables */
+.table-container {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.data-table th {
+  background: var(--table-header-bg);
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  border-bottom: 1px solid var(--border);
+}
+
+.data-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 14px;
+  color: var(--text-primary);
+  vertical-align: middle;
+}
+
+.data-table tr:last-child td {
+  border-bottom: none;
+}
+
+.data-table tbody tr {
+  transition: background 150ms ease;
+}
+
+.data-table tbody tr:hover {
+  background: var(--table-hover);
+}
+
+.table-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.table-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.table-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--text-tertiary);
+}
+
+.pagination {
+  display: flex;
+  gap: 4px;
+}
+
+.page-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: all 150ms ease;
+  border: 1px solid transparent;
+}
+
+.page-btn:hover {
+  background: var(--bg);
+}
+
+.page-btn.active {
+  background: var(--brand);
+  color: white;
+  border-color: var(--brand);
+}
+
+html.dark .page-btn.active {
+  color: #000B27;
+}
+
+/* Stat Cards */
+.stat-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.stat-card-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-tertiary);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.stat-card-value {
+  font-family: 'Urbanist', sans-serif;
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.1;
+}
+
+.stat-card-meta {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+
+/* Grid Layouts */
+.grid-2col {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 20px;
+}
+
+.grid-3col {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.grid-2x2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+@media (max-width: 1024px) {
+  .sidebar {
+    width: 68px;
+    min-width: 68px;
+  }
+  .sidebar .logo-text,
+  .sidebar .nav-section-title,
+  .sidebar .nav-item .nav-label,
+  .sidebar .nav-item .nav-badge,
+  .sidebar .sidebar-user .user-info {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .sidebar .nav-item {
+    justify-content: center;
+    padding: 10px;
+    border-left-width: 0;
+  }
+  .sidebar .sidebar-actions {
+    flex-direction: column;
+    align-items: center;
+  }
+  .main-content {
+    margin-left: 68px;
+  }
+  .stat-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .grid-2col {
+    grid-template-columns: 1fr;
+  }
+  .grid-3col {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .stat-cards {
+    grid-template-columns: 1fr 1fr;
+  }
+  .grid-3col {
+    grid-template-columns: 1fr;
+  }
+  .grid-2x2 {
+    grid-template-columns: 1fr;
+  }
+  .topbar-pill {
+    display: none;
+  }
+  .topbar-search {
+    max-width: 200px;
+  }
+}
+
+/* ========================================
+   DASHBOARD-SPECIFIC STYLES
+   ======================================== */
+.welcome-header {
+  margin-bottom: 24px;
+}
+
+.welcome-title {
+  font-family: 'Urbanist', sans-serif;
+  font-weight: 700;
+  font-size: 30px;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.welcome-date {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+/* Live Activity Feed */
+.activity-feed {
+  list-style: none;
+}
+
+.activity-item {
+  display: flex;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border-subtle);
+  align-items: flex-start;
+}
+
+.activity-item:last-child {
+  border-bottom: none;
+}
+
+.activity-time {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  min-width: 56px;
+  padding-top: 2px;
+  white-space: nowrap;
+}
+
+.activity-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-top: 5px;
+  flex-shrink: 0;
+}
+
+.activity-dot.checkin { background: var(--success); }
+.activity-dot.expected { background: var(--brand); }
+.activity-dot.checkout { background: var(--text-tertiary); }
+.activity-dot.approval { background: var(--warning); }
+.activity-dot.alert { background: var(--danger); }
+
+.activity-text {
+  font-size: 14px;
+  color: var(--text-primary);
+  line-height: 1.5;
+}
+
+.activity-text strong {
+  font-weight: 600;
+}
+
+.card-title {
+  font-family: 'Urbanist', sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+}
+
+/* Expected list */
+.expected-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.expected-item:last-child {
+  border-bottom: none;
+}
+
+.expected-time {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--brand);
+  min-width: 56px;
+}
+
+.expected-info {
+  flex: 1;
+}
+
+.expected-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.expected-meta {
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+
+/* Busiest Hosts */
+.host-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+}
+
+.host-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+  min-width: 100px;
+}
+
+.host-bar-wrapper {
+  flex: 1;
+  height: 8px;
+  background: var(--bg);
+  border-radius: 100px;
+  overflow: hidden;
+}
+
+.host-bar {
+  height: 100%;
+  background: var(--brand);
+  border-radius: 100px;
+  transition: width 500ms ease;
+}
+
+html.dark .host-bar {
+  background: var(--brand);
+}
+
+.host-count {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  min-width: 24px;
+  text-align: right;
+}
+
+/* Quick Actions */
+.quick-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+/* ========================================
+   SITES GRID CARDS
+   ======================================== */
+.site-card-badges {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+.site-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.site-name {
+  font-family: 'Urbanist', sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--text-primary);
+}
+
+.site-address {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+.three-dot-btn {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  color: var(--text-tertiary);
+  transition: all 150ms ease;
+}
+
+.three-dot-btn:hover {
+  background: var(--bg);
+  color: var(--text-primary);
+}
+
+/* ========================================
+   SETTINGS TABS
+   ======================================== */
+.settings-layout {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 24px;
+}
+
+.settings-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.settings-tab {
+  padding: 10px 16px;
+  border-radius: 100px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-align: left;
+  transition: all 150ms ease;
+}
+
+.settings-tab:hover {
+  background: var(--bg);
+  color: var(--text-primary);
+}
+
+.settings-tab.active {
+  background: var(--brand-subtle);
+  color: var(--brand);
+  font-weight: 600;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+.form-input {
+  width: 100%;
+  max-width: 400px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+.form-input:focus {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px var(--brand-subtle);
+}
+
+.upload-area {
+  border: 2px dashed var(--border);
+  border-radius: 12px;
+  padding: 32px;
+  text-align: center;
+  color: var(--text-tertiary);
+  font-size: 13px;
+  max-width: 400px;
+  transition: border-color 150ms ease;
+  cursor: pointer;
+}
+
+.upload-area:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+
+/* ========================================
+   REPORTS BAR CHART
+   ======================================== */
+.bar-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  height: 180px;
+  padding: 16px 0;
+}
+
+.bar-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  justify-content: flex-end;
+}
+
+.bar-value {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+}
+
+.bar-fill {
+  width: 100%;
+  max-width: 40px;
+  border-radius: 6px 6px 0 0;
+  background: var(--brand);
+  transition: height 500ms ease;
+}
+
+html.dark .bar-fill {
+  background: var(--brand);
+}
+
+.bar-label {
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--text-tertiary);
+}
+
+/* ========================================
+   APPROVALS CARDS
+   ======================================== */
+.approval-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 150ms ease;
+}
+
+.approval-card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.approval-info {
+  flex: 1;
+}
+
+.approval-title {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}
+
+.approval-meta {
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+
+.approval-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* ========================================
+   SUPPORT CARDS
+   ======================================== */
+.support-card {
+  text-align: center;
+  padding: 40px 24px;
+}
+
+.support-card .support-icon {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 16px;
+  border-radius: 12px;
+  background: var(--brand-subtle);
+  color: var(--brand);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.support-card .support-icon svg {
+  width: 24px;
+  height: 24px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+}
+
+.support-title {
+  font-family: 'Urbanist', sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.support-desc {
+  font-size: 13px;
+  color: var(--text-tertiary);
+  margin-bottom: 16px;
+}
+
+/* ========================================
+   FILTER PILLS
+   ======================================== */
+.filter-pills {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.filter-pill {
+  padding: 6px 16px;
+  border-radius: 100px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+  transition: all 150ms ease;
+}
+
+.filter-pill:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+
+.filter-pill.active {
+  background: var(--brand);
+  color: white;
+  border-color: var(--brand);
+}
+
+html.dark .filter-pill.active {
+  color: #000B27;
+}
+
+/* ========================================
+   ROLES CARDS
+   ======================================== */
+.role-card {
+  padding: 24px;
+}
+
+.role-name {
+  font-family: 'Urbanist', sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.role-member-count {
+  font-size: 13px;
+  color: var(--text-tertiary);
+  margin-bottom: 12px;
+}
+
+.role-description {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+.role-perms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+/* View All link */
+.view-all {
+  display: block;
+  text-align: center;
+  padding: 12px 0 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--brand);
+  cursor: pointer;
+  transition: color 150ms ease;
+}
+
+.view-all:hover {
+  color: var(--brand-hover);
+}
+
+/* ========================================
+   SCROLLBAR STYLING
+   ======================================== */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-tertiary);
+}
+</style>
+</head>
+<body>
+<div class="app-layout">
+
+<!-- ============================================
+     SIDEBAR
+     ============================================ -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    </div>
+    <span class="logo-text">VisitMe</span>
+  </div>
+
+  <nav class="sidebar-nav">
+    <!-- OVERVIEW -->
+    <div class="nav-section">
+      <div class="nav-section-title">Overview</div>
+      <div class="nav-item active" data-page="dashboard">
+        <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
+        <span class="nav-label">Dashboard</span>
+      </div>
+    </div>
+
+    <!-- MANAGEMENT -->
+    <div class="nav-section">
+      <div class="nav-section-title">Management</div>
+      <div class="nav-item" data-page="sites">
+        <span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"/><path d="M9 22v-4h6v4"/><line x1="8" y1="6" x2="10" y2="6"/><line x1="14" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="10" y2="10"/><line x1="14" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="10" y2="14"/><line x1="14" y1="14" x2="16" y2="14"/></svg></span>
+        <span class="nav-label">Sites</span>
+      </div>
+      <div class="nav-item" data-page="employees">
+        <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+        <span class="nav-label">Employees</span>
+      </div>
+      <div class="nav-item" data-page="visitors">
+        <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span>
+        <span class="nav-label">Visitors</span>
+      </div>
+      <div class="nav-item" data-page="visits">
+        <span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+        <span class="nav-label">Visits</span>
+      </div>
+      <div class="nav-item" data-page="kiosks">
+        <span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span>
+        <span class="nav-label">Kiosks</span>
+      </div>
+    </div>
+
+    <!-- CONFIGURATION -->
+    <div class="nav-section">
+      <div class="nav-section-title">Configuration</div>
+      <div class="nav-item" data-page="prerequisites">
+        <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><path d="M9 14l2 2 4-4"/></svg></span>
+        <span class="nav-label">Prerequisites</span>
+      </div>
+      <div class="nav-item" data-page="roles">
+        <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+        <span class="nav-label">Roles</span>
+      </div>
+      <div class="nav-item" data-page="users">
+        <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg></span>
+        <span class="nav-label">Users</span>
+      </div>
+      <div class="nav-item" data-page="settings">
+        <span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
+        <span class="nav-label">Settings</span>
+      </div>
+    </div>
+
+    <!-- OTHER -->
+    <div class="nav-section">
+      <div class="nav-section-title">Other</div>
+      <div class="nav-item" data-page="reports">
+        <span class="nav-icon"><svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>
+        <span class="nav-label">Reports</span>
+      </div>
+      <div class="nav-item" data-page="approvals">
+        <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>
+        <span class="nav-label">Approvals</span>
+        <span class="nav-badge">3</span>
+      </div>
+      <div class="nav-item" data-page="support">
+        <span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span>
+        <span class="nav-label">Support</span>
+      </div>
+    </div>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="sidebar-user">
+      <div class="user-avatar">JH</div>
+      <div class="user-info">
+        <div class="user-name">Jefferey Harlan</div>
+        <div class="user-role">CTO</div>
+      </div>
+    </div>
+    <div class="sidebar-actions">
+      <button class="sidebar-action-btn" id="darkModeToggle" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+      <button class="sidebar-action-btn" id="collapseToggle" title="Collapse sidebar">
+        <svg viewBox="0 0 24 24"><polyline points="11 17 6 12 11 7"/><polyline points="18 17 13 12 18 7"/></svg>
+      </button>
+    </div>
+  </div>
+</aside>
+
+<!-- ============================================
+     MAIN CONTENT
+     ============================================ -->
+<div class="main-content">
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="topbar-breadcrumb">
+      <a href="#" onclick="navigateTo('dashboard'); return false;">Home</a>
+      <span class="breadcrumb-sep">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+      </span>
+      <span class="breadcrumb-current" id="breadcrumbCurrent">Dashboard</span>
+    </div>
+
+    <div class="topbar-search">
+      <span class="search-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+      <input type="text" placeholder="Search or press &#8984;K">
+    </div>
+
+    <div class="topbar-right">
+      <button class="topbar-pill">
+        <svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"/><path d="M9 22v-4h6v4"/></svg>
+        Inspired Technologies
+        <svg viewBox="0 0 24 24" style="width:12px;height:12px"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <button class="topbar-pill">
+        <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        All Sites
+        <svg viewBox="0 0 24 24" style="width:12px;height:12px"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <button class="notif-btn">
+        <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span class="notif-badge">3</span>
+      </button>
+      <div class="topbar-avatar">JH</div>
+    </div>
+  </header>
+
+  <!-- ==========================================
+       PAGE: DASHBOARD
+       ========================================== -->
+  <div class="page-content">
+    <div class="page-section active" id="page-dashboard">
+      <div class="welcome-header">
+        <div class="welcome-title">Good afternoon, Jefferey</div>
+        <div class="welcome-date">Wednesday, March 26, 2026</div>
+      </div>
+
+      <!-- Stat Cards -->
+      <div class="stat-cards">
+        <div class="stat-card">
+          <div class="stat-card-label"><span class="status-dot green"></span> Active Visits</div>
+          <div class="stat-card-value">12</div>
+          <div class="stat-card-meta"><span style="color:var(--success)">+3</span> from yesterday</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label"><span class="status-dot blue"></span> Expected Today</div>
+          <div class="stat-card-value">8</div>
+          <div class="stat-card-meta">5 confirmed, 3 pending</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label"><span class="status-dot amber"></span> Pending Approvals</div>
+          <div class="stat-card-value">3</div>
+          <div class="stat-card-meta">2 documents, 1 access</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label"><span class="status-dot red"></span> Kiosks Online</div>
+          <div class="stat-card-value">5/6</div>
+          <div class="stat-card-meta">Tampa Lobby offline</div>
+        </div>
+      </div>
+
+      <!-- Two Column Layout -->
+      <div class="grid-2col">
+        <!-- LEFT: Live Activity -->
+        <div class="card">
+          <div class="card-title">Live Activity</div>
+          <ul class="activity-feed">
+            <li class="activity-item">
+              <span class="activity-time">2:47 PM</span>
+              <span class="activity-dot checkin"></span>
+              <span class="activity-text"><strong>Marcus Johnson</strong> checked in at Louisville HQ</span>
+            </li>
+            <li class="activity-item">
+              <span class="activity-time">2:35 PM</span>
+              <span class="activity-dot approval"></span>
+              <span class="activity-text"><strong>Sarah Chen</strong> approved visit for <strong>Linda Park</strong></span>
+            </li>
+            <li class="activity-item">
+              <span class="activity-time">2:22 PM</span>
+              <span class="activity-dot alert"></span>
+              <span class="activity-text"><strong>Kiosk Lobby-1</strong> went offline at Tampa Branch</span>
+            </li>
+            <li class="activity-item">
+              <span class="activity-time">2:18 PM</span>
+              <span class="activity-dot checkin"></span>
+              <span class="activity-text"><strong>Emily Davis</strong> checked in at Birmingham Office</span>
+            </li>
+            <li class="activity-item">
+              <span class="activity-time">2:05 PM</span>
+              <span class="activity-dot checkout"></span>
+              <span class="activity-text"><strong>Robert Kim</strong> checked out from Nashville Office</span>
+            </li>
+            <li class="activity-item">
+              <span class="activity-time">1:48 PM</span>
+              <span class="activity-dot expected"></span>
+              <span class="activity-text"><strong>David Martinez</strong> expected at Atlanta Hub in 12 minutes</span>
+            </li>
+            <li class="activity-item">
+              <span class="activity-time">1:32 PM</span>
+              <span class="activity-dot checkin"></span>
+              <span class="activity-text"><strong>Jennifer Williams</strong> checked in at Louisville HQ</span>
+            </li>
+            <li class="activity-item">
+              <span class="activity-time">1:15 PM</span>
+              <span class="activity-dot approval"></span>
+              <span class="activity-text"><strong>James Mitchell</strong> approved NDA for <strong>Tom Richards</strong></span>
+            </li>
+            <li class="activity-item">
+              <span class="activity-time">12:58 PM</span>
+              <span class="activity-dot checkout"></span>
+              <span class="activity-text"><strong>Angela Torres</strong> checked out from Orlando Center</span>
+            </li>
+            <li class="activity-item">
+              <span class="activity-time">12:42 PM</span>
+              <span class="activity-dot checkin"></span>
+              <span class="activity-text"><strong>Michael Brown</strong> checked in at Birmingham Office</span>
+            </li>
+          </ul>
+          <a class="view-all" href="#">View All Activity</a>
+        </div>
+
+        <!-- RIGHT: Expected + Busiest Hosts -->
+        <div style="display:flex;flex-direction:column;gap:20px">
+          <div class="card">
+            <div class="card-title">Expected Today</div>
+            <div class="expected-item">
+              <span class="expected-time">3:00 PM</span>
+              <div class="expected-info">
+                <div class="expected-name">David Martinez</div>
+                <div class="expected-meta">Host: Lisa Park &middot; Atlanta Hub</div>
+              </div>
+            </div>
+            <div class="expected-item">
+              <span class="expected-time">3:30 PM</span>
+              <div class="expected-info">
+                <div class="expected-name">Rachel Green</div>
+                <div class="expected-meta">Host: Marcus Williams &middot; Louisville HQ</div>
+              </div>
+            </div>
+            <div class="expected-item">
+              <span class="expected-time">4:00 PM</span>
+              <div class="expected-info">
+                <div class="expected-name">Kevin Wu</div>
+                <div class="expected-meta">Host: Emily Watson &middot; Nashville Office</div>
+              </div>
+            </div>
+            <div class="expected-item">
+              <span class="expected-time">4:15 PM</span>
+              <div class="expected-info">
+                <div class="expected-name">Patricia Moore</div>
+                <div class="expected-meta">Host: Robert Taylor &middot; Birmingham Office</div>
+              </div>
+            </div>
+            <div class="expected-item">
+              <span class="expected-time">4:45 PM</span>
+              <div class="expected-info">
+                <div class="expected-name">Carlos Ruiz</div>
+                <div class="expected-meta">Host: Sarah Chen &middot; Tampa Branch</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Busiest Hosts</div>
+            <div class="host-item">
+              <span class="host-name">Marcus Williams</span>
+              <div class="host-bar-wrapper"><div class="host-bar" style="width:100%"></div></div>
+              <span class="host-count">18</span>
+            </div>
+            <div class="host-item">
+              <span class="host-name">Sarah Chen</span>
+              <div class="host-bar-wrapper"><div class="host-bar" style="width:83%"></div></div>
+              <span class="host-count">15</span>
+            </div>
+            <div class="host-item">
+              <span class="host-name">Emily Watson</span>
+              <div class="host-bar-wrapper"><div class="host-bar" style="width:67%"></div></div>
+              <span class="host-count">12</span>
+            </div>
+            <div class="host-item">
+              <span class="host-name">David Rodriguez</span>
+              <div class="host-bar-wrapper"><div class="host-bar" style="width:50%"></div></div>
+              <span class="host-count">9</span>
+            </div>
+            <div class="host-item">
+              <span class="host-name">Lisa Park</span>
+              <div class="host-bar-wrapper"><div class="host-bar" style="width:39%"></div></div>
+              <span class="host-count">7</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="quick-actions">
+        <button class="btn btn-primary" onclick="navigateTo('visits')">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Schedule Visit
+        </button>
+        <button class="btn btn-secondary" onclick="navigateTo('visitors')">
+          <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+          Add Visitor
+        </button>
+        <button class="btn btn-secondary" onclick="navigateTo('reports')">
+          <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          View Reports
+        </button>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         PAGE: SITES
+         ========================================== -->
+    <div class="page-section" id="page-sites">
+      <div class="page-header">
+        <h1 class="page-title">Sites</h1>
+        <div class="page-header-actions">
+          <button class="btn btn-primary">
+            <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Add Site
+          </button>
+        </div>
+      </div>
+
+      <div class="grid-3col">
+        <!-- Louisville HQ -->
+        <div class="card card-hover">
+          <div class="site-card-header">
+            <div>
+              <div class="site-name">Louisville HQ</div>
+              <div class="site-address">123 Main Street, Louisville, KY 40202</div>
+            </div>
+            <button class="three-dot-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/></svg></button>
+          </div>
+          <div class="site-card-badges">
+            <span class="badge badge-brand">8 Hosts</span>
+            <span class="badge badge-accent">2 Kiosks</span>
+            <span class="badge badge-success">4 Active</span>
+          </div>
+        </div>
+
+        <!-- Birmingham Office -->
+        <div class="card card-hover">
+          <div class="site-card-header">
+            <div>
+              <div class="site-name">Birmingham Office</div>
+              <div class="site-address">456 2nd Ave N, Birmingham, AL 35203</div>
+            </div>
+            <button class="three-dot-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/></svg></button>
+          </div>
+          <div class="site-card-badges">
+            <span class="badge badge-brand">5 Hosts</span>
+            <span class="badge badge-accent">1 Kiosk</span>
+            <span class="badge badge-success">3 Active</span>
+          </div>
+        </div>
+
+        <!-- Tampa Branch -->
+        <div class="card card-hover">
+          <div class="site-card-header">
+            <div>
+              <div class="site-name">Tampa Branch</div>
+              <div class="site-address">789 Bay Shore Blvd, Tampa, FL 33606</div>
+            </div>
+            <button class="three-dot-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/></svg></button>
+          </div>
+          <div class="site-card-badges">
+            <span class="badge badge-brand">4 Hosts</span>
+            <span class="badge badge-accent">1 Kiosk</span>
+            <span class="badge badge-warning">0 Active</span>
+          </div>
+        </div>
+
+        <!-- Nashville Office -->
+        <div class="card card-hover">
+          <div class="site-card-header">
+            <div>
+              <div class="site-name">Nashville Office</div>
+              <div class="site-address">321 Music Row, Nashville, TN 37203</div>
+            </div>
+            <button class="three-dot-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/></svg></button>
+          </div>
+          <div class="site-card-badges">
+            <span class="badge badge-brand">3 Hosts</span>
+            <span class="badge badge-accent">1 Kiosk</span>
+            <span class="badge badge-success">2 Active</span>
+          </div>
+        </div>
+
+        <!-- Atlanta Hub -->
+        <div class="card card-hover">
+          <div class="site-card-header">
+            <div>
+              <div class="site-name">Atlanta Hub</div>
+              <div class="site-address">555 Peachtree St NE, Atlanta, GA 30308</div>
+            </div>
+            <button class="three-dot-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/></svg></button>
+          </div>
+          <div class="site-card-badges">
+            <span class="badge badge-brand">6 Hosts</span>
+            <span class="badge badge-accent">1 Kiosk</span>
+            <span class="badge badge-success">2 Active</span>
+          </div>
+        </div>
+
+        <!-- Orlando Center -->
+        <div class="card card-hover">
+          <div class="site-card-header">
+            <div>
+              <div class="site-name">Orlando Center</div>
+              <div class="site-address">900 International Dr, Orlando, FL 32819</div>
+            </div>
+            <button class="three-dot-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/></svg></button>
+          </div>
+          <div class="site-card-badges">
+            <span class="badge badge-brand">3 Hosts</span>
+            <span class="badge badge-accent">0 Kiosks</span>
+            <span class="badge badge-success">1 Active</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         PAGE: EMPLOYEES
+         ========================================== -->
+    <div class="page-section" id="page-employees">
+      <div class="page-header">
+        <h1 class="page-title">Employees</h1>
+        <div class="page-header-actions">
+          <div class="search-input">
+            <span class="search-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+            <input type="text" placeholder="Search employees...">
+          </div>
+          <button class="btn btn-primary">
+            <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Add Employee
+          </button>
+        </div>
+      </div>
+
+      <div class="table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Sites</th>
+              <th>Role</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><div class="table-user"><div class="table-avatar" style="background:var(--brand-subtle);color:var(--brand)">MW</div><strong>Marcus Williams</strong></div></td>
+              <td>m.williams@inspiredtech.com</td>
+              <td>(502) 555-0147</td>
+              <td><span class="badge badge-accent">3 sites</span></td>
+              <td><span class="badge badge-brand">Site Manager</span></td>
+              <td><span class="status-dot green"></span> Active</td>
+            </tr>
+            <tr>
+              <td><div class="table-user"><div class="table-avatar" style="background:#ECFDF5;color:var(--success)">SC</div><strong>Sarah Chen</strong></div></td>
+              <td>s.chen@inspiredtech.com</td>
+              <td>(502) 555-0283</td>
+              <td><span class="badge badge-accent">2 sites</span></td>
+              <td><span class="badge badge-brand">Admin</span></td>
+              <td><span class="status-dot green"></span> Active</td>
+            </tr>
+            <tr>
+              <td><div class="table-user"><div class="table-avatar" style="background:var(--warning-bg);color:var(--warning)">DR</div><strong>David Rodriguez</strong></div></td>
+              <td>d.rodriguez@inspiredtech.com</td>
+              <td>(205) 555-0391</td>
+              <td><span class="badge badge-accent">1 site</span></td>
+              <td><span class="badge badge-gray">Host</span></td>
+              <td><span class="status-dot green"></span> Active</td>
+            </tr>
+            <tr>
+              <td><div class="table-user"><div class="table-avatar" style="background:var(--brand-subtle);color:var(--brand)">EW</div><strong>Emily Watson</strong></div></td>
+              <td>e.watson@inspiredtech.com</td>
+              <td>(615) 555-0452</td>
+              <td><span class="badge badge-accent">2 sites</span></td>
+              <td><span class="badge badge-gray">Host</span></td>
+              <td><span class="status-dot green"></span> Active</td>
+            </tr>
+            <tr>
+              <td><div class="table-user"><div class="table-avatar" style="background:#ECFDF5;color:var(--success)">JM</div><strong>James Mitchell</strong></div></td>
+              <td>j.mitchell@inspiredtech.com</td>
+              <td>(502) 555-0518</td>
+              <td><span class="badge badge-accent">3 sites</span></td>
+              <td><span class="badge badge-brand">Site Manager</span></td>
+              <td><span class="status-dot green"></span> Active</td>
+            </tr>
+            <tr>
+              <td><div class="table-user"><div class="table-avatar" style="background:var(--warning-bg);color:var(--warning)">LP</div><strong>Lisa Park</strong></div></td>
+              <td>l.park@inspiredtech.com</td>
+              <td>(404) 555-0624</td>
+              <td><span class="badge badge-accent">1 site</span></td>
+              <td><span class="badge badge-gray">Host</span></td>
+              <td><span class="status-dot green"></span> Active</td>
+            </tr>
+            <tr>
+              <td><div class="table-user"><div class="table-avatar" style="background:var(--brand-subtle);color:var(--brand)">RT</div><strong>Robert Taylor</strong></div></td>
+              <td>r.taylor@inspiredtech.com</td>
+              <td>(205) 555-0735</td>
+              <td><span class="badge badge-accent">2 sites</span></td>
+              <td><span class="badge badge-gray">Host</span></td>
+              <td><span class="status-dot amber"></span> On Leave</td>
+            </tr>
+            <tr>
+              <td><div class="table-user"><div class="table-avatar" style="background:#ECFDF5;color:var(--success)">AF</div><strong>Amanda Foster</strong></div></td>
+              <td>a.foster@inspiredtech.com</td>
+              <td>(813) 555-0841</td>
+              <td><span class="badge badge-accent">1 site</span></td>
+              <td><span class="badge badge-gray">Host</span></td>
+              <td><span class="status-dot green"></span> Active</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="table-footer">
+          <span>Showing 1-8 of 24 employees</span>
+          <div class="pagination">
+            <button class="page-btn">&laquo;</button>
+            <button class="page-btn active">1</button>
+            <button class="page-btn">2</button>
+            <button class="page-btn">3</button>
+            <button class="page-btn">&raquo;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         PAGE: VISITORS
+         ========================================== -->
+    <div class="page-section" id="page-visitors">
+      <div class="page-header">
+        <h1 class="page-title">Visitors</h1>
+        <div class="page-header-actions">
+          <div class="search-input">
+            <span class="search-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+            <input type="text" placeholder="Search visitors...">
+          </div>
+          <button class="btn btn-secondary">Board View</button>
+          <button class="btn btn-primary">
+            <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Add Visitor
+          </button>
+        </div>
+      </div>
+
+      <div class="table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Company</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Total Visits</th>
+              <th>Last Visit</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><div class="table-user"><div class="table-avatar" style="background:var(--brand-subtle);color:var(--brand)">MJ</div><strong>Marcus Johnson</strong></div></td>
+              <td>Axis Communications</td>
+              <td>m.johnson@axis.com</td>
+              <td>(502) 555-1234</td>
+              <td>12</td>
+              <td>Mar 26, 2026</td>
+              <td><span class="badge badge-success">Checked In</span></td>
+            </tr>
+            <tr>
+              <td><div class="table-user"><div class="table-avatar" style="background:#ECFDF5;color:var(--success)">LP</div><strong>Linda Park</strong></div></td>
+              <td>Milestone Systems</td>
+              <td>l.park@milestone.com</td>
+              <td>(615) 555-2345</td>
+              <td>8</td>
+              <td>Mar 25, 2026</td>
+              <td><span class="badge badge-brand">Expected</span></td>
+            </tr>
+            <tr>
+              <td><div class="table-user"><div class="table-avatar" style="background:var(--warning-bg);color:var(--warning)">TR</div><strong>Tom Richards</strong></div></td>
+              <td>SecurePoint Inc.</td>
+              <td>t.richards@securepoint.io</td>
+              <td>(404) 555-3456</td>
+              <td>5</td>
+              <td>Mar 24, 2026</td>
+              <td><span class="badge badge-gray">Inactive</span></td>
+            </tr>
+            <tr>
+              <td><div class="table-user"><div class="table-avatar" style="background:var(--brand-subtle);color:var(--brand)">RG</div><strong>Rachel Green</strong></div></td>
+              <td>Allegion</td>
+              <td>r.green@allegion.com</td>
+              <td>(502) 555-4567</td>
+              <td>3</td>
+              <td>Mar 22, 2026</td>
+              <td><span class="badge badge-brand">Expected</span></td>
+            </tr>
+            <tr>
+              <td><div class="table-user"><div class="table-avatar" style="background:#ECFDF5;color:var(--success)">KW</div><strong>Kevin Wu</strong></div></td>
+              <td>Genetec</td>
+              <td>k.wu@genetec.com</td>
+              <td>(813) 555-5678</td>
+              <td>15</td>
+              <td>Mar 21, 2026</td>
+              <td><span class="badge badge-gray">Inactive</span></td>
+            </tr>
+            <tr>
+              <td><div class="table-user"><div class="table-avatar" style="background:var(--warning-bg);color:var(--warning)">PM</div><strong>Patricia Moore</strong></div></td>
+              <td>Johnson Controls</td>
+              <td>p.moore@jci.com</td>
+              <td>(205) 555-6789</td>
+              <td>7</td>
+              <td>Mar 20, 2026</td>
+              <td><span class="badge badge-gray">Inactive</span></td>
+            </tr>
+            <tr>
+              <td><div class="table-user"><div class="table-avatar" style="background:var(--brand-subtle);color:var(--brand)">CR</div><strong>Carlos Ruiz</strong></div></td>
+              <td>Brivo</td>
+              <td>c.ruiz@brivo.com</td>
+              <td>(407) 555-7890</td>
+              <td>2</td>
+              <td>Mar 19, 2026</td>
+              <td><span class="badge badge-brand">Expected</span></td>
+            </tr>
+            <tr>
+              <td><div class="table-user"><div class="table-avatar" style="background:#ECFDF5;color:var(--success)">ED</div><strong>Emily Davis</strong></div></td>
+              <td>ADT Commercial</td>
+              <td>e.davis@adtcommercial.com</td>
+              <td>(502) 555-8901</td>
+              <td>10</td>
+              <td>Mar 26, 2026</td>
+              <td><span class="badge badge-success">Checked In</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="table-footer">
+          <span>Showing 1-8 of 156 visitors</span>
+          <div class="pagination">
+            <button class="page-btn">&laquo;</button>
+            <button class="page-btn active">1</button>
+            <button class="page-btn">2</button>
+            <button class="page-btn">3</button>
+            <button class="page-btn">...</button>
+            <button class="page-btn">20</button>
+            <button class="page-btn">&raquo;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         PAGE: VISITS
+         ========================================== -->
+    <div class="page-section" id="page-visits">
+      <div class="page-header">
+        <h1 class="page-title">Visits</h1>
+        <div class="page-header-actions">
+          <div class="search-input">
+            <span class="search-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+            <input type="text" placeholder="Search visits...">
+          </div>
+          <button class="btn btn-secondary">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Date Range
+          </button>
+          <button class="btn btn-secondary">
+            Status
+            <svg viewBox="0 0 24 24" style="width:14px;height:14px"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <button class="btn btn-primary">
+            <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Schedule Visit
+          </button>
+        </div>
+      </div>
+
+      <div class="table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Visitor</th>
+              <th>Host</th>
+              <th>Site</th>
+              <th>Visit Type</th>
+              <th>Scheduled</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><div class="table-user"><div class="table-avatar" style="background:var(--brand-subtle);color:var(--brand)">MJ</div><strong>Marcus Johnson</strong></div></td>
+              <td>Marcus Williams</td>
+              <td>Louisville HQ</td>
+              <td><span class="badge badge-accent">Vendor</span></td>
+              <td>Mar 26, 2:30 PM</td>
+              <td><span class="badge badge-success">Checked In</span></td>
+            </tr>
+            <tr>
+              <td><div class="table-user"><div class="table-avatar" style="background:#ECFDF5;color:var(--success)">ED</div><strong>Emily Davis</strong></div></td>
+              <td>David Rodriguez</td>
+              <td>Birmingham Office</td>
+              <td><span class="badge badge-accent">Contractor</span></td>
+              <td>Mar 26, 2:00 PM</td>
+              <td><span class="badge badge-success">Checked In</span></td>
+            </tr>
+            <tr>
+              <td><div class="table-user"><div class="table-avatar" style="background:var(--warning-bg);color:var(--warning)">DM</div><strong>David Martinez</strong></div></td>
+              <td>Lisa Park</td>
+              <td>Atlanta Hub</td>
+              <td><span class="badge badge-accent">Client</span></td>
+              <td>Mar 26, 3:00 PM</td>
+              <td><span class="badge badge-brand">Expected</span></td>
+            </tr>
+            <tr>
+              <td><div class="table-user"><div class="table-avatar" style="background:var(--brand-subtle);color:var(--brand)">RG</div><strong>Rachel Green</strong></div></td>
+              <td>Marcus Williams</td>
+              <td>Louisville HQ</td>
+              <td><span class="badge badge-accent">Vendor</span></td>
+              <td>Mar 26, 3:30 PM</td>
+              <td><span class="badge badge-brand">Expected</span></td>
+            </tr>
+            <tr>
+              <td><div class="table-user"><div class="table-avatar" style="background:#ECFDF5;color:var(--success)">KW</div><strong>Kevin Wu</strong></div></td>
+              <td>Emily Watson</td>
+              <td>Nashville Office</td>
+              <td><span class="badge badge-accent">Interview</span></td>
+              <td>Mar 26, 4:00 PM</td>
+              <td><span class="badge badge-brand">Expected</span></td>
+            </tr>
+            <tr>
+              <td><div class="table-user"><div class="table-avatar" style="background:var(--warning-bg);color:var(--warning)">RK</div><strong>Robert Kim</strong></div></td>
+              <td>James Mitchell</td>
+              <td>Nashville Office</td>
+              <td><span class="badge badge-accent">Vendor</span></td>
+              <td>Mar 26, 1:00 PM</td>
+              <td><span class="badge badge-gray">Checked Out</span></td>
+            </tr>
+            <tr>
+              <td><div class="table-user"><div class="table-avatar" style="background:var(--brand-subtle);color:var(--brand)">AT</div><strong>Angela Torres</strong></div></td>
+              <td>Amanda Foster</td>
+              <td>Orlando Center</td>
+              <td><span class="badge badge-accent">Client</span></td>
+              <td>Mar 26, 11:00 AM</td>
+              <td><span class="badge badge-gray">Checked Out</span></td>
+            </tr>
+            <tr>
+              <td><div class="table-user"><div class="table-avatar" style="background:var(--danger-bg);color:var(--danger)">JW</div><strong>Jason White</strong></div></td>
+              <td>Sarah Chen</td>
+              <td>Louisville HQ</td>
+              <td><span class="badge badge-accent">Contractor</span></td>
+              <td>Mar 26, 9:00 AM</td>
+              <td><span class="badge badge-danger">Cancelled</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="table-footer">
+          <span>Showing 1-8 of 42 visits</span>
+          <div class="pagination">
+            <button class="page-btn">&laquo;</button>
+            <button class="page-btn active">1</button>
+            <button class="page-btn">2</button>
+            <button class="page-btn">3</button>
+            <button class="page-btn">4</button>
+            <button class="page-btn">5</button>
+            <button class="page-btn">6</button>
+            <button class="page-btn">&raquo;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         PAGE: KIOSKS
+         ========================================== -->
+    <div class="page-section" id="page-kiosks">
+      <div class="page-header">
+        <h1 class="page-title">Kiosks</h1>
+        <div class="page-header-actions">
+          <button class="btn btn-primary">
+            <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Add Kiosk
+          </button>
+        </div>
+      </div>
+
+      <div class="table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Site</th>
+              <th>Last Heartbeat</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Lobby Kiosk A</strong></td>
+              <td>Louisville HQ</td>
+              <td>Mar 26, 2:49 PM</td>
+              <td><span class="status-dot green"></span> Online</td>
+              <td><button class="btn btn-secondary btn-sm">Configure</button></td>
+            </tr>
+            <tr>
+              <td><strong>Lobby Kiosk B</strong></td>
+              <td>Louisville HQ</td>
+              <td>Mar 26, 2:49 PM</td>
+              <td><span class="status-dot green"></span> Online</td>
+              <td><button class="btn btn-secondary btn-sm">Configure</button></td>
+            </tr>
+            <tr>
+              <td><strong>Reception Kiosk</strong></td>
+              <td>Birmingham Office</td>
+              <td>Mar 26, 2:48 PM</td>
+              <td><span class="status-dot green"></span> Online</td>
+              <td><button class="btn btn-secondary btn-sm">Configure</button></td>
+            </tr>
+            <tr>
+              <td><strong>Tampa Lobby Kiosk</strong></td>
+              <td>Tampa Branch</td>
+              <td>Mar 26, 10:15 AM</td>
+              <td><span class="status-dot red"></span> <span style="color:var(--danger);font-weight:500">Offline</span></td>
+              <td><button class="btn btn-secondary btn-sm">Configure</button></td>
+            </tr>
+            <tr>
+              <td><strong>Main Entrance Kiosk</strong></td>
+              <td>Nashville Office</td>
+              <td>Mar 26, 2:47 PM</td>
+              <td><span class="status-dot green"></span> Online</td>
+              <td><button class="btn btn-secondary btn-sm">Configure</button></td>
+            </tr>
+            <tr>
+              <td><strong>Visitor Center Kiosk</strong></td>
+              <td>Atlanta Hub</td>
+              <td>Mar 26, 2:49 PM</td>
+              <td><span class="status-dot green"></span> Online</td>
+              <td><button class="btn btn-secondary btn-sm">Configure</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         PAGE: PREREQUISITES
+         ========================================== -->
+    <div class="page-section" id="page-prerequisites">
+      <div class="page-header">
+        <h1 class="page-title">Prerequisites</h1>
+        <div class="page-header-actions">
+          <button class="btn btn-primary">
+            <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Add Prerequisite
+          </button>
+        </div>
+      </div>
+
+      <div class="table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Type</th>
+              <th>Sites Assigned</th>
+              <th>Visit Types</th>
+              <th>Expiry</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Safety Orientation Video</strong></td>
+              <td><span class="badge badge-brand">Training</span></td>
+              <td><span class="badge badge-accent">6 sites</span></td>
+              <td>Contractor, Vendor</td>
+              <td>365 days</td>
+              <td><button class="btn btn-secondary btn-sm">Edit</button></td>
+            </tr>
+            <tr>
+              <td><strong>Non-Disclosure Agreement</strong></td>
+              <td><span class="badge badge-warning">Signature</span></td>
+              <td><span class="badge badge-accent">6 sites</span></td>
+              <td>All visit types</td>
+              <td>180 days</td>
+              <td><button class="btn btn-secondary btn-sm">Edit</button></td>
+            </tr>
+            <tr>
+              <td><strong>Photo Identification</strong></td>
+              <td><span class="badge badge-success">Photo</span></td>
+              <td><span class="badge badge-accent">6 sites</span></td>
+              <td>All visit types</td>
+              <td>Never</td>
+              <td><button class="btn btn-secondary btn-sm">Edit</button></td>
+            </tr>
+            <tr>
+              <td><strong>Facility Access Policy</strong></td>
+              <td><span class="badge badge-gray">Document</span></td>
+              <td><span class="badge badge-accent">4 sites</span></td>
+              <td>Contractor, Interview</td>
+              <td>90 days</td>
+              <td><button class="btn btn-secondary btn-sm">Edit</button></td>
+            </tr>
+            <tr>
+              <td><strong>Emergency Procedures</strong></td>
+              <td><span class="badge badge-brand">Training</span></td>
+              <td><span class="badge badge-accent">6 sites</span></td>
+              <td>All visit types</td>
+              <td>365 days</td>
+              <td><button class="btn btn-secondary btn-sm">Edit</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         PAGE: ROLES
+         ========================================== -->
+    <div class="page-section" id="page-roles">
+      <div class="page-header">
+        <h1 class="page-title">Roles</h1>
+        <div class="page-header-actions">
+          <button class="btn btn-primary">
+            <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Add Role
+          </button>
+        </div>
+      </div>
+
+      <div class="grid-2x2">
+        <div class="card role-card card-hover">
+          <div class="role-name">Owner</div>
+          <div class="role-member-count">1 member</div>
+          <div class="role-description">Full system control including billing, subscription, and all administrative functions. Cannot be removed.</div>
+          <div class="role-perms">
+            <span class="badge badge-brand">Full Access</span>
+            <span class="badge badge-accent">Billing</span>
+            <span class="badge badge-accent">Subscription</span>
+          </div>
+          <button class="btn btn-secondary btn-sm">Edit</button>
+        </div>
+
+        <div class="card role-card card-hover">
+          <div class="role-name">Admin</div>
+          <div class="role-member-count">4 members</div>
+          <div class="role-description">Full access to site configuration, user management, and visitor operations. Cannot manage billing.</div>
+          <div class="role-perms">
+            <span class="badge badge-brand">Manage Users</span>
+            <span class="badge badge-accent">Configure Sites</span>
+            <span class="badge badge-accent">View Reports</span>
+          </div>
+          <button class="btn btn-secondary btn-sm">Edit</button>
+        </div>
+
+        <div class="card role-card card-hover">
+          <div class="role-name">Host</div>
+          <div class="role-member-count">12 members</div>
+          <div class="role-description">Can manage their own visitors, approve visit requests, and view activity at assigned sites.</div>
+          <div class="role-perms">
+            <span class="badge badge-brand">Manage Visitors</span>
+            <span class="badge badge-accent">Approve Visits</span>
+            <span class="badge badge-accent">View Activity</span>
+          </div>
+          <button class="btn btn-secondary btn-sm">Edit</button>
+        </div>
+
+        <div class="card role-card card-hover">
+          <div class="role-name">Guest</div>
+          <div class="role-member-count">0 members</div>
+          <div class="role-description">Limited view-only access for external stakeholders. Can only view public directory and submit visit requests.</div>
+          <div class="role-perms">
+            <span class="badge badge-gray">View Only</span>
+            <span class="badge badge-gray">Request Visit</span>
+          </div>
+          <button class="btn btn-secondary btn-sm">Edit</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         PAGE: USERS
+         ========================================== -->
+    <div class="page-section" id="page-users">
+      <div class="page-header">
+        <h1 class="page-title">Users</h1>
+        <div class="page-header-actions">
+          <div class="search-input">
+            <span class="search-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+            <input type="text" placeholder="Search users...">
+          </div>
+          <button class="btn btn-primary">
+            <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+            Invite User
+          </button>
+        </div>
+      </div>
+
+      <div class="table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Role</th>
+              <th>Status</th>
+              <th>Last Active</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><div class="table-user"><div class="table-avatar" style="background:var(--brand-subtle);color:var(--brand)">JH</div><strong>Jefferey Harlan</strong></div></td>
+              <td>jharlan@inspiredtechnologies.com</td>
+              <td><span class="badge badge-brand">Owner</span></td>
+              <td><span class="status-dot green"></span> Active</td>
+              <td>Just now</td>
+              <td><button class="btn btn-secondary btn-sm">Edit</button></td>
+            </tr>
+            <tr>
+              <td><div class="table-user"><div class="table-avatar" style="background:#ECFDF5;color:var(--success)">SC</div><strong>Sarah Chen</strong></div></td>
+              <td>s.chen@inspiredtech.com</td>
+              <td><span class="badge badge-brand">Admin</span></td>
+              <td><span class="status-dot green"></span> Active</td>
+              <td>5 minutes ago</td>
+              <td><button class="btn btn-secondary btn-sm">Edit</button></td>
+            </tr>
+            <tr>
+              <td><div class="table-user"><div class="table-avatar" style="background:var(--warning-bg);color:var(--warning)">MW</div><strong>Marcus Williams</strong></div></td>
+              <td>m.williams@inspiredtech.com</td>
+              <td><span class="badge badge-brand">Admin</span></td>
+              <td><span class="status-dot green"></span> Active</td>
+              <td>1 hour ago</td>
+              <td><button class="btn btn-secondary btn-sm">Edit</button></td>
+            </tr>
+            <tr>
+              <td><div class="table-user"><div class="table-avatar" style="background:var(--brand-subtle);color:var(--brand)">JM</div><strong>James Mitchell</strong></div></td>
+              <td>j.mitchell@inspiredtech.com</td>
+              <td><span class="badge badge-brand">Admin</span></td>
+              <td><span class="status-dot green"></span> Active</td>
+              <td>3 hours ago</td>
+              <td><button class="btn btn-secondary btn-sm">Edit</button></td>
+            </tr>
+            <tr>
+              <td><div class="table-user"><div class="table-avatar" style="background:var(--warning-bg);color:var(--warning)">NP</div><strong>Nicole Patterson</strong></div></td>
+              <td>n.patterson@inspiredtech.com</td>
+              <td><span class="badge badge-brand">Admin</span></td>
+              <td><span class="badge badge-warning">Pending</span></td>
+              <td>Never</td>
+              <td><button class="btn btn-secondary btn-sm">Resend Invite</button></td>
+            </tr>
+            <tr>
+              <td><div class="table-user"><div class="table-avatar" style="background:var(--badge-gray-bg);color:var(--text-tertiary)">BT</div><strong>Brian Thompson</strong></div></td>
+              <td>b.thompson@inspiredtech.com</td>
+              <td><span class="badge badge-gray">Host</span></td>
+              <td><span class="status-dot red"></span> <span style="color:var(--danger)">Disabled</span></td>
+              <td>Feb 14, 2026</td>
+              <td><button class="btn btn-secondary btn-sm">Enable</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         PAGE: SETTINGS
+         ========================================== -->
+    <div class="page-section" id="page-settings">
+      <div class="page-header">
+        <h1 class="page-title">Settings</h1>
+      </div>
+
+      <div class="settings-layout">
+        <div class="settings-tabs">
+          <button class="settings-tab active" data-settings-tab="general">General</button>
+          <button class="settings-tab" data-settings-tab="email">Email Templates</button>
+          <button class="settings-tab" data-settings-tab="comms">Communications</button>
+          <button class="settings-tab" data-settings-tab="integrations">Integrations</button>
+        </div>
+
+        <div class="card">
+          <!-- General Tab Content -->
+          <div class="settings-content active" id="settings-general">
+            <h3 style="font-family:'Urbanist',sans-serif;font-weight:600;font-size:16px;margin-bottom:20px">General Settings</h3>
+
+            <div class="form-group">
+              <label class="form-label">Company Name</label>
+              <input type="text" class="form-input" value="Inspired Technologies">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Company Logo</label>
+              <div class="upload-area">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="margin:0 auto 8px;display:block"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                Click to upload or drag and drop<br>
+                <span style="font-size:11px;color:var(--text-tertiary)">PNG, JPG up to 2MB</span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Timezone</label>
+              <select class="form-input" style="max-width:400px">
+                <option>America/New_York (Eastern)</option>
+                <option selected>America/Louisville (Eastern)</option>
+                <option>America/Chicago (Central)</option>
+                <option>America/Denver (Mountain)</option>
+                <option>America/Los_Angeles (Pacific)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Default Visit Type</label>
+              <select class="form-input" style="max-width:400px">
+                <option selected>Client</option>
+                <option>Vendor</option>
+                <option>Contractor</option>
+                <option>Interview</option>
+                <option>Personal</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Visit Duration Default</label>
+              <select class="form-input" style="max-width:400px">
+                <option>30 minutes</option>
+                <option selected>1 hour</option>
+                <option>2 hours</option>
+                <option>4 hours</option>
+                <option>Full day</option>
+              </select>
+            </div>
+
+            <button class="btn btn-primary" style="margin-top:8px">Save Changes</button>
+          </div>
+
+          <!-- Email Templates Tab -->
+          <div class="settings-content" id="settings-email" style="display:none">
+            <h3 style="font-family:'Urbanist',sans-serif;font-weight:600;font-size:16px;margin-bottom:20px">Email Templates</h3>
+
+            <div class="form-group">
+              <label class="form-label">Visit Confirmation Email</label>
+              <textarea class="form-input" style="max-width:100%;min-height:120px;resize:vertical">Dear {{visitor_name}},
+
+Your visit to {{site_name}} has been confirmed for {{visit_date}} at {{visit_time}}.
+
+Your host, {{host_name}}, will be expecting you. Please bring a valid photo ID.
+
+Best regards,
+{{company_name}}</textarea>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Check-in Notification (to Host)</label>
+              <textarea class="form-input" style="max-width:100%;min-height:120px;resize:vertical">Hi {{host_name}},
+
+Your visitor {{visitor_name}} from {{visitor_company}} has just checked in at {{site_name}}.
+
+Please proceed to the lobby to receive your guest.
+
+- VisitMe Notifications</textarea>
+            </div>
+
+            <button class="btn btn-primary" style="margin-top:8px">Save Templates</button>
+          </div>
+
+          <!-- Communications Tab -->
+          <div class="settings-content" id="settings-comms" style="display:none">
+            <h3 style="font-family:'Urbanist',sans-serif;font-weight:600;font-size:16px;margin-bottom:20px">Communications</h3>
+
+            <div class="form-group">
+              <label class="form-label" style="margin-bottom:12px">Notification Channels</label>
+              <div style="display:flex;flex-direction:column;gap:12px;max-width:400px">
+                <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;color:var(--text-primary)">
+                  <input type="checkbox" checked style="width:18px;height:18px;accent-color:var(--brand);border-radius:4px"> Email notifications
+                </label>
+                <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;color:var(--text-primary)">
+                  <input type="checkbox" checked style="width:18px;height:18px;accent-color:var(--brand);border-radius:4px"> SMS notifications
+                </label>
+                <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;color:var(--text-primary)">
+                  <input type="checkbox" style="width:18px;height:18px;accent-color:var(--brand);border-radius:4px"> Slack integration
+                </label>
+                <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;color:var(--text-primary)">
+                  <input type="checkbox" style="width:18px;height:18px;accent-color:var(--brand);border-radius:4px"> Microsoft Teams
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-top:20px">
+              <label class="form-label">SMS Provider API Key</label>
+              <input type="password" class="form-input" value="sk-twilio-xxxxxxxxxxxx">
+            </div>
+
+            <button class="btn btn-primary" style="margin-top:8px">Save Communications</button>
+          </div>
+
+          <!-- Integrations Tab -->
+          <div class="settings-content" id="settings-integrations" style="display:none">
+            <h3 style="font-family:'Urbanist',sans-serif;font-weight:600;font-size:16px;margin-bottom:20px">Integrations</h3>
+
+            <div style="display:flex;flex-direction:column;gap:16px">
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:16px;border:1px solid var(--border);border-radius:12px">
+                <div>
+                  <div style="font-weight:600;font-size:14px;color:var(--text-primary)">Milestone XProtect</div>
+                  <div style="font-size:12px;color:var(--text-tertiary)">Video management system integration</div>
+                </div>
+                <span class="badge badge-success">Connected</span>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:16px;border:1px solid var(--border);border-radius:12px">
+                <div>
+                  <div style="font-weight:600;font-size:14px;color:var(--text-primary)">Axis Camera Station</div>
+                  <div style="font-size:12px;color:var(--text-tertiary)">Camera and door station integration</div>
+                </div>
+                <span class="badge badge-success">Connected</span>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:16px;border:1px solid var(--border);border-radius:12px">
+                <div>
+                  <div style="font-weight:600;font-size:14px;color:var(--text-primary)">Azure Active Directory</div>
+                  <div style="font-size:12px;color:var(--text-tertiary)">Single sign-on and user sync</div>
+                </div>
+                <span class="badge badge-success">Connected</span>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:16px;border:1px solid var(--border);border-radius:12px">
+                <div>
+                  <div style="font-weight:600;font-size:14px;color:var(--text-primary)">Slack</div>
+                  <div style="font-size:12px;color:var(--text-tertiary)">Real-time visitor notifications</div>
+                </div>
+                <button class="btn btn-secondary btn-sm">Connect</button>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:16px;border:1px solid var(--border);border-radius:12px">
+                <div>
+                  <div style="font-weight:600;font-size:14px;color:var(--text-primary)">Wrike</div>
+                  <div style="font-size:12px;color:var(--text-tertiary)">Project and task management sync</div>
+                </div>
+                <button class="btn btn-secondary btn-sm">Connect</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         PAGE: REPORTS
+         ========================================== -->
+    <div class="page-section" id="page-reports">
+      <div class="page-header">
+        <h1 class="page-title">Reports</h1>
+        <div class="page-header-actions">
+          <button class="btn btn-secondary">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Mar 20 - Mar 26
+          </button>
+          <button class="btn btn-primary">
+            <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Export CSV
+          </button>
+        </div>
+      </div>
+
+      <div class="stat-cards">
+        <div class="stat-card">
+          <div class="stat-card-label">Total Visits</div>
+          <div class="stat-card-value">247</div>
+          <div class="stat-card-meta"><span style="color:var(--success)">+12%</span> vs last week</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label">Avg Duration</div>
+          <div class="stat-card-value">2h 34m</div>
+          <div class="stat-card-meta"><span style="color:var(--danger)">+18min</span> vs last week</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label">Busiest Site</div>
+          <div class="stat-card-value" style="font-size:22px">Louisville HQ</div>
+          <div class="stat-card-meta">98 visits this week</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label">Peak Hour</div>
+          <div class="stat-card-value" style="font-size:22px">10-11 AM</div>
+          <div class="stat-card-meta">Avg 8.3 check-ins</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Visits -- Last 7 Days</div>
+        <div class="bar-chart">
+          <div class="bar-col">
+            <span class="bar-value">28</span>
+            <div class="bar-fill" style="height:56%"></div>
+            <span class="bar-label">Thu</span>
+          </div>
+          <div class="bar-col">
+            <span class="bar-value">35</span>
+            <div class="bar-fill" style="height:70%"></div>
+            <span class="bar-label">Fri</span>
+          </div>
+          <div class="bar-col">
+            <span class="bar-value">12</span>
+            <div class="bar-fill" style="height:24%"></div>
+            <span class="bar-label">Sat</span>
+          </div>
+          <div class="bar-col">
+            <span class="bar-value">8</span>
+            <div class="bar-fill" style="height:16%"></div>
+            <span class="bar-label">Sun</span>
+          </div>
+          <div class="bar-col">
+            <span class="bar-value">42</span>
+            <div class="bar-fill" style="height:84%"></div>
+            <span class="bar-label">Mon</span>
+          </div>
+          <div class="bar-col">
+            <span class="bar-value">50</span>
+            <div class="bar-fill" style="height:100%"></div>
+            <span class="bar-label">Tue</span>
+          </div>
+          <div class="bar-col">
+            <span class="bar-value">38</span>
+            <div class="bar-fill" style="height:76%"></div>
+            <span class="bar-label">Wed</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2col" style="margin-top:20px">
+        <div class="card">
+          <div class="card-title">Visits by Type</div>
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div style="display:flex;align-items:center;gap:12px">
+              <span style="font-size:13px;min-width:80px;color:var(--text-secondary)">Client</span>
+              <div class="host-bar-wrapper"><div class="host-bar" style="width:42%"></div></div>
+              <span style="font-size:12px;font-weight:600;color:var(--text-secondary);min-width:40px;text-align:right">104</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px">
+              <span style="font-size:13px;min-width:80px;color:var(--text-secondary)">Vendor</span>
+              <div class="host-bar-wrapper"><div class="host-bar" style="width:28%;background:var(--accent-dark)"></div></div>
+              <span style="font-size:12px;font-weight:600;color:var(--text-secondary);min-width:40px;text-align:right">69</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px">
+              <span style="font-size:13px;min-width:80px;color:var(--text-secondary)">Contractor</span>
+              <div class="host-bar-wrapper"><div class="host-bar" style="width:20%;background:var(--success)"></div></div>
+              <span style="font-size:12px;font-weight:600;color:var(--text-secondary);min-width:40px;text-align:right">49</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px">
+              <span style="font-size:13px;min-width:80px;color:var(--text-secondary)">Interview</span>
+              <div class="host-bar-wrapper"><div class="host-bar" style="width:10%;background:var(--warning)"></div></div>
+              <span style="font-size:12px;font-weight:600;color:var(--text-secondary);min-width:40px;text-align:right">25</span>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Visits by Site</div>
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div style="display:flex;align-items:center;gap:12px">
+              <span style="font-size:13px;min-width:110px;color:var(--text-secondary)">Louisville HQ</span>
+              <div class="host-bar-wrapper"><div class="host-bar" style="width:100%"></div></div>
+              <span style="font-size:12px;font-weight:600;color:var(--text-secondary);min-width:30px;text-align:right">98</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px">
+              <span style="font-size:13px;min-width:110px;color:var(--text-secondary)">Birmingham</span>
+              <div class="host-bar-wrapper"><div class="host-bar" style="width:51%"></div></div>
+              <span style="font-size:12px;font-weight:600;color:var(--text-secondary);min-width:30px;text-align:right">50</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px">
+              <span style="font-size:13px;min-width:110px;color:var(--text-secondary)">Atlanta Hub</span>
+              <div class="host-bar-wrapper"><div class="host-bar" style="width:38%"></div></div>
+              <span style="font-size:12px;font-weight:600;color:var(--text-secondary);min-width:30px;text-align:right">37</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px">
+              <span style="font-size:13px;min-width:110px;color:var(--text-secondary)">Nashville</span>
+              <div class="host-bar-wrapper"><div class="host-bar" style="width:28%"></div></div>
+              <span style="font-size:12px;font-weight:600;color:var(--text-secondary);min-width:30px;text-align:right">27</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px">
+              <span style="font-size:13px;min-width:110px;color:var(--text-secondary)">Tampa</span>
+              <div class="host-bar-wrapper"><div class="host-bar" style="width:20%"></div></div>
+              <span style="font-size:12px;font-weight:600;color:var(--text-secondary);min-width:30px;text-align:right">20</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px">
+              <span style="font-size:13px;min-width:110px;color:var(--text-secondary)">Orlando</span>
+              <div class="host-bar-wrapper"><div class="host-bar" style="width:15%"></div></div>
+              <span style="font-size:12px;font-weight:600;color:var(--text-secondary);min-width:30px;text-align:right">15</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         PAGE: APPROVALS
+         ========================================== -->
+    <div class="page-section" id="page-approvals">
+      <div class="page-header">
+        <h1 class="page-title">Approvals</h1>
+      </div>
+
+      <div class="filter-pills">
+        <button class="filter-pill active">All (6)</button>
+        <button class="filter-pill">Documents (3)</button>
+        <button class="filter-pill">Visits (2)</button>
+        <button class="filter-pill">Access (1)</button>
+      </div>
+
+      <div class="approval-card">
+        <div class="approval-info">
+          <div class="approval-title">NDA Signature -- Tom Richards (SecurePoint Inc.)</div>
+          <div class="approval-meta">Submitted Mar 25, 2026 &middot; Document &middot; Louisville HQ</div>
+        </div>
+        <div class="approval-actions">
+          <button class="btn btn-success btn-sm">Approve</button>
+          <button class="btn btn-danger-outline btn-sm">Reject</button>
+        </div>
+      </div>
+
+      <div class="approval-card">
+        <div class="approval-info">
+          <div class="approval-title">Safety Orientation -- Kevin Wu (Genetec)</div>
+          <div class="approval-meta">Submitted Mar 25, 2026 &middot; Document &middot; Nashville Office</div>
+        </div>
+        <div class="approval-actions">
+          <button class="btn btn-success btn-sm">Approve</button>
+          <button class="btn btn-danger-outline btn-sm">Reject</button>
+        </div>
+      </div>
+
+      <div class="approval-card">
+        <div class="approval-info">
+          <div class="approval-title">Facility Access Policy -- Patricia Moore (Johnson Controls)</div>
+          <div class="approval-meta">Submitted Mar 24, 2026 &middot; Document &middot; Birmingham Office</div>
+        </div>
+        <div class="approval-actions">
+          <button class="btn btn-success btn-sm">Approve</button>
+          <button class="btn btn-danger-outline btn-sm">Reject</button>
+        </div>
+      </div>
+
+      <div class="approval-card">
+        <div class="approval-info">
+          <div class="approval-title">Visit Request -- David Martinez at Atlanta Hub</div>
+          <div class="approval-meta">Requested Mar 25, 2026 &middot; Visit &middot; Host: Lisa Park</div>
+        </div>
+        <div class="approval-actions">
+          <button class="btn btn-success btn-sm">Approve</button>
+          <button class="btn btn-danger-outline btn-sm">Reject</button>
+        </div>
+      </div>
+
+      <div class="approval-card">
+        <div class="approval-info">
+          <div class="approval-title">Visit Request -- Carlos Ruiz at Tampa Branch</div>
+          <div class="approval-meta">Requested Mar 26, 2026 &middot; Visit &middot; Host: Sarah Chen</div>
+        </div>
+        <div class="approval-actions">
+          <button class="btn btn-success btn-sm">Approve</button>
+          <button class="btn btn-danger-outline btn-sm">Reject</button>
+        </div>
+      </div>
+
+      <div class="approval-card">
+        <div class="approval-info">
+          <div class="approval-title">Server Room Access -- Marcus Johnson (Axis Communications)</div>
+          <div class="approval-meta">Requested Mar 26, 2026 &middot; Access &middot; Louisville HQ</div>
+        </div>
+        <div class="approval-actions">
+          <button class="btn btn-success btn-sm">Approve</button>
+          <button class="btn btn-danger-outline btn-sm">Reject</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         PAGE: SUPPORT
+         ========================================== -->
+    <div class="page-section" id="page-support">
+      <div class="page-header">
+        <h1 class="page-title">Support</h1>
+      </div>
+
+      <div class="grid-3col">
+        <div class="card support-card card-hover">
+          <div class="support-icon">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div class="support-title">Email Support</div>
+          <div class="support-desc">Get help from our team within 24 hours</div>
+          <button class="btn btn-primary btn-sm">support@visitme.io</button>
+        </div>
+
+        <div class="card support-card card-hover">
+          <div class="support-icon">
+            <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <div class="support-title">Live Chat</div>
+          <div class="support-desc">Chat with a specialist in real-time</div>
+          <button class="btn btn-primary btn-sm">Start Chat</button>
+        </div>
+
+        <div class="card support-card card-hover">
+          <div class="support-icon">
+            <svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          </div>
+          <div class="support-title">Knowledge Base</div>
+          <div class="support-desc">Browse guides, FAQs, and documentation</div>
+          <button class="btn btn-primary btn-sm">Browse Articles</button>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /page-content -->
+</div><!-- /main-content -->
+
+</div><!-- /app-layout -->
+
+<!-- ============================================
+     JAVASCRIPT
+     ============================================ -->
+<script>
+(function() {
+  'use strict';
+
+  // ---- Dark Mode Toggle ----
+  var darkToggle = document.getElementById('darkModeToggle');
+  var html = document.documentElement;
+  var iconMoon = darkToggle.querySelector('.icon-moon');
+  var iconSun = darkToggle.querySelector('.icon-sun');
+
+  function setDarkMode(isDark) {
+    if (isDark) {
+      html.classList.add('dark');
+      iconMoon.style.display = 'none';
+      iconSun.style.display = 'block';
+    } else {
+      html.classList.remove('dark');
+      iconMoon.style.display = 'block';
+      iconSun.style.display = 'none';
+    }
+    try { localStorage.setItem('visitme-dark', isDark ? '1' : '0'); } catch(e) {}
+  }
+
+  darkToggle.addEventListener('click', function() {
+    setDarkMode(!html.classList.contains('dark'));
+  });
+
+  // Check saved preference
+  try {
+    var saved = localStorage.getItem('visitme-dark');
+    if (saved === '1') setDarkMode(true);
+  } catch(e) {}
+
+  // ---- Sidebar Collapse Toggle ----
+  var sidebar = document.getElementById('sidebar');
+  var collapseToggle = document.getElementById('collapseToggle');
+
+  collapseToggle.addEventListener('click', function() {
+    sidebar.classList.toggle('collapsed');
+  });
+
+  // ---- Navigation ----
+  var navItems = document.querySelectorAll('.nav-item[data-page]');
+  var pageSections = document.querySelectorAll('.page-section');
+  var breadcrumbCurrent = document.getElementById('breadcrumbCurrent');
+
+  var pageNames = {
+    dashboard: 'Dashboard',
+    sites: 'Sites',
+    employees: 'Employees',
+    visitors: 'Visitors',
+    visits: 'Visits',
+    kiosks: 'Kiosks',
+    prerequisites: 'Prerequisites',
+    roles: 'Roles',
+    users: 'Users',
+    settings: 'Settings',
+    reports: 'Reports',
+    approvals: 'Approvals',
+    support: 'Support'
+  };
+
+  function navigateTo(page) {
+    // Update nav items
+    navItems.forEach(function(item) {
+      item.classList.toggle('active', item.getAttribute('data-page') === page);
+    });
+
+    // Update page sections
+    pageSections.forEach(function(section) {
+      section.classList.toggle('active', section.id === 'page-' + page);
+    });
+
+    // Update breadcrumb
+    breadcrumbCurrent.textContent = pageNames[page] || page;
+
+    // Scroll to top
+    window.scrollTo(0, 0);
+  }
+
+  // Make navigateTo global for inline onclick
+  window.navigateTo = navigateTo;
+
+  navItems.forEach(function(item) {
+    item.addEventListener('click', function() {
+      var page = this.getAttribute('data-page');
+      navigateTo(page);
+    });
+  });
+
+  // ---- Settings Tabs ----
+  var settingsTabs = document.querySelectorAll('.settings-tab');
+  var settingsContents = document.querySelectorAll('.settings-content');
+
+  settingsTabs.forEach(function(tab) {
+    tab.addEventListener('click', function() {
+      var target = this.getAttribute('data-settings-tab');
+
+      settingsTabs.forEach(function(t) {
+        t.classList.remove('active');
+      });
+      this.classList.add('active');
+
+      settingsContents.forEach(function(c) {
+        c.style.display = 'none';
+      });
+
+      var targetEl = document.getElementById('settings-' + target);
+      if (targetEl) targetEl.style.display = 'block';
+    });
+  });
+
+  // ---- Filter Pills (Approvals) ----
+  document.querySelectorAll('.filter-pills .filter-pill').forEach(function(pill) {
+    pill.addEventListener('click', function() {
+      this.parentElement.querySelectorAll('.filter-pill').forEach(function(p) {
+        p.classList.remove('active');
+      });
+      this.classList.add('active');
+    });
+  });
+
+  // ---- Pagination active state ----
+  document.querySelectorAll('.pagination').forEach(function(pag) {
+    pag.querySelectorAll('.page-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        pag.querySelectorAll('.page-btn').forEach(function(b) {
+          b.classList.remove('active');
+        });
+        if (!isNaN(parseInt(this.textContent))) {
+          this.classList.add('active');
+        }
+      });
+    });
+  });
+
+})();
+</script>
+</body>
+</html>
